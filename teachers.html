@@ -112,7 +112,7 @@
 <body>
   <div class="container">
     <div class="top-bar">
-      <a href="./index.html" id="topBackLink">&larr; Back to ShoutWords!</a>
+      <a href="https://shoutwords.tech/" id="topBackLink">&larr; Back to ShoutWords!</a>
       <button type="button" id="langToggleBtn" class="lang-btn" onclick="togglePageLang()">🇪🇸 Español</button>
     </div>
 
@@ -139,7 +139,7 @@
 
       <h2>How to Run a Classroom Round</h2>
       <ol>
-        <li>Open <a href="https://shoutwords.tech">https://shoutwords.tech</a> on your classroom computer or projector.</li>
+        <li>Open <a href="https://shoutwords.tech/">https://shoutwords.tech/</a> on your classroom computer or projector.</li>
         <li>Choose <strong>Classic Mode</strong> for two-team classroom play, or launch the <strong>Daily Shout</strong> for a quick whole-class challenge.</li>
         <li>Display the category prompt and start the timer—students shout out or write down matching words before time runs out.</li>
         <li>Review answers together and award points for valid, creative vocabulary matches.</li>
@@ -155,7 +155,7 @@
       <h2>Questions or Category Suggestions?</h2>
       <p>Have an idea for a classroom category pack or feedback from your students? Reach out anytime at <a href="mailto:shoutwordsmail@gmail.com">shoutwordsmail@gmail.com</a>.</p>
 
-      <a href="./index.html" class="cta-btn">&larr; Play ShoutWords!</a>
+      <a href="https://shoutwords.tech/" class="cta-btn">&larr; Play ShoutWords!</a>
     </div>
 
     <div id="content-es" style="display: none;">
@@ -181,7 +181,7 @@
 
       <h2>Cómo Realizar una Ronda en Clase</h2>
       <ol>
-        <li>Abre <a href="https://shoutwords.tech">https://shoutwords.tech</a> en la computadora o proyector del salón.</li>
+        <li>Abre <a href="https://shoutwords.tech/">https://shoutwords.tech/</a> en la computadora o proyector del salón.</li>
         <li>Elige el <strong>Modo Clásico</strong> para jugar con dos equipos en clase, o inicia los <strong>Gritos Diarios</strong> para un reto rápido con todo el grupo.</li>
         <li>Muestra el tema y la letra e inicia el temporizador: los estudiantes dicen en voz alta o escriben palabras que coincidan antes de que se acabe el tiempo.</li>
         <li>Revisen las respuestas juntos y asignen puntos por coincidencias válidas y creativas de vocabulario.</li>
@@ -197,7 +197,7 @@
       <h2>¿Preguntas o Sugerencias de Categorías?</h2>
       <p>¿Tienes una idea para un paquete de categorías escolares o comentarios de tus estudiantes? Escríbenos cuando quieras a <a href="mailto:shoutwordsmail@gmail.com">shoutwordsmail@gmail.com</a>.</p>
 
-      <a href="./index.html" class="cta-btn">&larr; Jugar ¡GritaPalabras!</a>
+      <a href="https://shoutwords.tech/" class="cta-btn">&larr; Jugar ¡GritaPalabras!</a>
     </div>
   </div>
 
@@ -213,17 +213,17 @@
       document.getElementById('langToggleBtn').textContent = isEs ? '🇺🇸 English' : '🇪🇸 Español';
       document.getElementById('topBackLink').innerHTML = isEs ? '&larr; Volver a ¡GritaPalabras!' : '&larr; Back to ShoutWords!';
       try {
-        localStorage.setItem('wordblurts_lang', isEs ? 'es' : 'en');
+        localStorage.setItem('shoutwords_lang', isEs ? 'es' : 'en');
       } catch (e) {}
     }
 
     function togglePageLang() {
-      const current = (localStorage.getItem('wordblurts_lang') === 'es') ? 'es' : 'en';
+      const current = (localStorage.getItem('shoutwords_lang') === 'es') ? 'es' : 'en';
       applyPageLang(current === 'es' ? 'en' : 'es');
     }
 
     (function initPageLang() {
-      const saved = (localStorage.getItem('wordblurts_lang') === 'es') ? 'es' : 'en';
+      const saved = (localStorage.getItem('shoutwords_lang') === 'es') ? 'es' : 'en';
       applyPageLang(saved);
     })();
   </script>
