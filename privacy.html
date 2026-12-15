@@ -90,7 +90,7 @@
 <body>
   <div class="container">
     <div class="top-bar">
-      <a href="./index.html" id="topBackLink">&larr; Back to ShoutWords!</a>
+      <a href="https://shoutwords.tech/" id="topBackLink">&larr; Back to ShoutWords!</a>
       <button type="button" id="langToggleBtn" class="lang-btn" onclick="togglePageLang()">🇪🇸 Español</button>
     </div>
 
@@ -98,7 +98,7 @@
       <h1>Privacy Policy for ShoutWords!</h1>
       <p class="updated">Last Updated: December 9, 2026</p>
 
-      <p>Welcome to <strong>ShoutWords!</strong> (<a href="https://shoutwords.tech">https://shoutwords.tech</a>). Your privacy is important to us. This Privacy Policy explains what information is collected when you visit or play ShoutWords! and how that information is used.</p>
+      <p>Welcome to <strong>ShoutWords!</strong> (<a href="https://shoutwords.tech/">https://shoutwords.tech/</a>). Your privacy is important to us. This Privacy Policy explains what information is collected when you visit or play ShoutWords! and how that information is used.</p>
 
       <h2>1. Information Stored on Your Device</h2>
       <p>ShoutWords! does not require you to create an account or submit personal details to play. To support gameplay features—such as saving your game settings, language preference, high scores, and Daily Shout progress—ShoutWords! stores data locally in your browser using <code>localStorage</code> and service worker caching. This data stays on your device and can be cleared anytime through your browser settings.</p>
@@ -128,14 +128,14 @@
       <h2>8. Contact Us</h2>
       <p>If you have any questions about this Privacy Policy or ShoutWords!, please contact us at <a href="mailto:shoutwordsmail@gmail.com">shoutwordsmail@gmail.com</a>.</p>
 
-      <a href="./index.html" class="back-link">&larr; Back to ShoutWords!</a>
+      <a href="https://shoutwords.tech/" class="back-link">&larr; Back to ShoutWords!</a>
     </div>
 
     <div id="content-es" style="display: none;">
       <h1>Política de Privacidad de ¡GritaPalabras! (ShoutWords!)</h1>
       <p class="updated">Última actualización: 9 de diciembre de 2026</p>
 
-      <p>Bienvenido a <strong>¡GritaPalabras! (ShoutWords!)</strong> (<a href="https://shoutwords.tech">https://shoutwords.tech</a>). Tu privacidad es importante para nosotros. Esta Política de Privacidad explica qué información se recopila cuando visitas o juegas ¡GritaPalabras! y cómo se utiliza dicha información.</p>
+      <p>Bienvenido a <strong>¡GritaPalabras! (ShoutWords!)</strong> (<a href="https://shoutwords.tech/">https://shoutwords.tech/</a>). Tu privacidad is importante para nosotros. Esta Política de Privacidad explica qué información se recopila cuando visitas o juegas ¡GritaPalabras! y cómo se utiliza dicha información.</p>
 
       <h2>1. Información almacenada en tu dispositivo</h2>
       <p>¡GritaPalabras! no requiere que crees una cuenta ni envíes datos personales para jugar. Para respaldar las funciones del juego—como guardar tu configuración, preferencia de idioma, puntuaciones y progreso de Gritos Diarios—¡GritaPalabras! almacena datos localmente en tu navegador mediante <code>localStorage</code> y caché del service worker. Estos datos permanecen en tu dispositivo y pueden borrarse en cualquier momento desde la configuración de tu navegador.</p>
@@ -165,7 +165,7 @@
       <h2>8. Contáctanos</h2>
       <p>Si tienes alguna pregunta sobre esta Política de Privacidad o sobre ¡GritaPalabras!, escríbenos a <a href="mailto:shoutwordsmail@gmail.com">shoutwordsmail@gmail.com</a>.</p>
 
-      <a href="./index.html" class="back-link">&larr; Volver a ¡GritaPalabras!</a>
+      <a href="https://shoutwords.tech/" class="back-link">&larr; Volver a ¡GritaPalabras!</a>
     </div>
   </div>
 
@@ -181,17 +181,17 @@
       document.getElementById('langToggleBtn').textContent = isEs ? '🇺🇸 English' : '🇪🇸 Español';
       document.getElementById('topBackLink').innerHTML = isEs ? '&larr; Volver a ¡GritaPalabras!' : '&larr; Back to ShoutWords!';
       try {
-        localStorage.setItem('wordblurts_lang', isEs ? 'es' : 'en');
+        localStorage.setItem('shoutwords_lang', isEs ? 'es' : 'en');
       } catch (e) {}
     }
 
     function togglePageLang() {
-      const current = (localStorage.getItem('wordblurts_lang') === 'es') ? 'es' : 'en';
+      const current = (localStorage.getItem('shoutwords_lang') === 'es') ? 'es' : 'en';
       applyPageLang(current === 'es' ? 'en' : 'es');
     }
 
     (function initPageLang() {
-      const saved = (localStorage.getItem('wordblurts_lang') === 'es') ? 'es' : 'en';
+      const saved = (localStorage.getItem('shoutwords_lang') === 'es') ? 'es' : 'en';
       applyPageLang(saved);
     })();
   </script>
