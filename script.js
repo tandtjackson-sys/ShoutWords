@@ -1163,13 +1163,24 @@ function openAboutModal() {
 // ==========================================
 // 5. DECK & GAME LOOP HELPERS
 // ==========================================
+function hasValidAnswers(topic, letter, lang = currentLang) {
+    // If answers.json hasn't loaded yet, don't block deck generation
+    if (!answersCache || !answersCache[lang] || !answersCache[lang][letter]) {
+        return true;
+    }
+    const list = answersCache[lang][letter][topic];
+    return Array.isArray(list) && list.length > 0;
+}
+
 function generateDeck() {
     const tList = getActiveTopics(currentLang);
     const lList = GAME_DATA[currentLang].lettersMaster;
     const deck = [];
     for (let t of tList) {
         for (let l of lList) {
-            deck.push({ topic: t, letter: l });
+            if (hasValidAnswers(t, l, currentLang)) {
+                deck.push({ topic: t, letter: l });
+            }
         }
     }
 
@@ -1612,11 +1623,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.target === modal) closeAnswersModal();
         });
     }
-});
 
-// ==========================================
-// 6. ANNOUNCER & TIMER ENGINE (Bulletproof iOS Fallback)
-// ==========================================
+    // Warm answersCache on page load for deck filtering
+    loadAnswersData();
+});
 
 window.activeUtterance = null;
 
