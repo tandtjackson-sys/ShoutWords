@@ -1,7 +1,7 @@
 const translations = {
     en: {
         rulesText: "❓ How to Play",
-        aboutText: "📖 About",
+        categoriesText: "🎯 Categories",
         fullscreenText: "🖵 Fullscreen",
         randomModeBtn: "✨ Classic",
         dailyModeBtn: "📅 Daily Shouts",
@@ -24,7 +24,7 @@ const translations = {
     },
     es: {
         rulesText: "❓ Cómo jugar",
-        aboutText: "📖 Acerca de",
+        categoriesText: "🎯 Categorías",
         fullscreenText: "🖵 Pantalla completa",
         randomModeBtn: "✨ Clásico",
         dailyModeBtn: "📅 Gritos Diarios",
@@ -50,6 +50,16 @@ const translations = {
 // Keep a global reference so iOS Safari doesn't garbage-collect the voice mid-stream
 window.activeUtterance = null;
 window.currentLang = localStorage.getItem("wordblurts_lang") === "es" ? "es" : "en";
+window.selectedCategoryDeck = window.selectedCategoryDeck || "all";
+
+function getActiveTopics(lang = window.currentLang || "en") {
+    const data = GAME_DATA[lang] || GAME_DATA.en;
+    const deckKey = window.selectedCategoryDeck || "all";
+    if (deckKey !== "all" && data.categoryDecks && Array.isArray(data.categoryDecks[deckKey])) {
+        return data.categoryDecks[deckKey];
+    }
+    return data.topicsMaster;
+}
 
 function speakGameText(text) {
     if (!('speechSynthesis' in window)) {
@@ -193,7 +203,6 @@ const GAME_DATA = {
         ],
         categoryDecks: {
             kids: [
-                // Kid-friendly favorites from topicsMaster + fresh Kids prompts
                 "Any animal!", "A cartoon character!", "A superhero!", "A flavor of ice cream!",
                 "A candy!", "A fruit!", "A vegetable!", "A breakfast cereal!", "A pizza topping!",
                 "A dog breed!", "Something in an ocean!", "Something red, yellow or blue!",
@@ -345,7 +354,7 @@ const GAME_DATA = {
 };
 
 let currentLang = 'en';
-let topicsMaster = GAME_DATA[currentLang].topicsMaster;
+let topicsMaster = getActiveTopics(currentLang);
 let lettersMaster = GAME_DATA[currentLang].lettersMaster;
 
 const CATEGORIES = topicsMaster;
@@ -367,15 +376,17 @@ let countdownInterval = null;
 let comboDeck = [];
 
 function getComboStorageKey(lang = currentLang) {
-    return `wb_combo_deck_${lang}`;
+    const deckKey = window.selectedCategoryDeck || 'all';
+    return `wb_combo_deck_${lang}_${deckKey}`;
 }
 
 function buildShuffledComboDeck(lang = currentLang) {
     const data = GAME_DATA[lang] || GAME_DATA.en;
+    const topics = getActiveTopics(lang);
     const deck = [];
 
     for (const letter of data.lettersMaster) {
-        for (const topic of data.topicsMaster) {
+        for (const topic of topics) {
             deck.push(`${letter}|${topic}`);
         }
     }
@@ -421,7 +432,7 @@ function drawNextCombo(lang = currentLang) {
 function syncLanguageDeck(lang) {
     currentLang = GAME_DATA[lang] ? lang : "en";
     window.currentLang = currentLang;
-    topicsMaster = GAME_DATA[currentLang].topicsMaster;
+    topicsMaster = getActiveTopics(currentLang);
     lettersMaster = GAME_DATA[currentLang].lettersMaster;
     comboDeck = [];
 
@@ -434,6 +445,13 @@ function syncLanguageDeck(lang) {
         comboDeck = [];
     }
 }
+
+window.resetClassicDeckForCategory = function(deckKey) {
+    window.selectedCategoryDeck = deckKey || 'all';
+    topicsMaster = getActiveTopics(currentLang);
+    window.topicsMaster = topicsMaster;
+    comboDeck = generateDeck();
+};
 
 // ==========================================
 // 2. SYNTHESIZED AUDIO ENGINE
@@ -839,11 +857,11 @@ function switchLanguage(langCode) {
     const activeLang = syncLanguageState(langCode);
 
     window.lettersMaster = GAME_DATA[activeLang].lettersMaster;
-    window.topicsMaster = GAME_DATA[activeLang].topicsMaster;
+    window.topicsMaster = getActiveTopics(activeLang);
     topicsMaster = window.topicsMaster;
     lettersMaster = window.lettersMaster;
 
-    // Reset combo deck so it draws exclusively from the new language
+    // Reset combo deck so it draws exclusively from the new language & active deck
     comboDeck = generateDeck();
 
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -899,7 +917,7 @@ function updateLanguage(lang) {
     };
 
     setText('rulesText', t.rulesText);
-    setText('aboutText', t.aboutText);
+    setText('categoriesText', t.categoriesText);
     setText('fullscreenText', t.fullscreenText);
     setText('randomModeBtn', t.randomModeBtn);
     setText('dailyModeBtn', t.dailyModeBtn);
@@ -971,7 +989,7 @@ function updateStaticUI() {
 
     // Translate Footer Copyright & Links
     const footerCopy = document.getElementById('footer-copyright');
-    const footerAbout = document.getElementById('open-about-btn');
+    const footerAbout = document.getElementById('footer-about-link');
     const footerTeachers = document.getElementById('footer-teachers-link');
     const footerPrivacy = document.getElementById('footer-privacy-link');
     const footerAds = document.getElementById('footer-ads-link');
@@ -1087,12 +1105,7 @@ function updateStaticUI() {
                     Construí esta versión web con la asistencia de Gemini durante aproximadamente dos meses. La reproducción de audio de texto a voz varía según el dispositivo; suena nítido en dispositivos Android y Firefox, aunque el comportamiento en iOS puede variar según la configuración de síntesis de voz del sistema.
                 </p>
                 <p style="margin-bottom: 14px; line-height: 1.6;">
-                    ¡Me encantaría conocer tus opiniones, reportes de errores o ideas de funciones! Por favor, comparte tus comentarios en Reddit:
-                </p>
-                <p style="text-align: center; margin-top: 18px;">
-                    <a href="https://www.reddit.com/r/playmygame/comments/1wu77ad/blurt_it_out/" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #00f5d4; color: #0b0d19; padding: 10px 20px; border-radius: 8px; font-weight: bold; text-decoration: none;">
-                        💬 Dejar comentarios en Reddit
-                    </a>
+                    ¿Tienes ideas, reportes de errores o sugerencias de categorías? Escríbeme a <a href="mailto:shoutwordsmail@gmail.com" style="color: #00f5d4;">shoutwordsmail@gmail.com</a>.
                 </p>
             `;
         } else {
@@ -1117,12 +1130,7 @@ function updateStaticUI() {
                     I built this web version with assistance from Gemini over about two months. The text-to-speech audio rendering varies across devices — it sounds crisp on Android devices and Firefox, though iOS behavior may differ depending on system speech synthesis settings.
                 </p>
                 <p style="margin-bottom: 14px; line-height: 1.6;">
-                    I would love to hear your thoughts, bug reports, or feature ideas! Please share your feedback on Reddit:
-                </p>
-                <p style="text-align: center; margin-top: 18px;">
-                    <a href="https://www.reddit.com/r/playmygame/comments/1wu77ad/blurt_it_out/" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #00f5d4; color: #0b0d19; padding: 10px 20px; border-radius: 8px; font-weight: bold; text-decoration: none;">
-                        💬 Leave Feedback on Reddit
-                    </a>
+                    Have thoughts, bug reports, or category ideas? Reach out anytime at <a href="mailto:shoutwordsmail@gmail.com" style="color: #00f5d4;">shoutwordsmail@gmail.com</a>.
                 </p>
             `;
         }
@@ -1156,7 +1164,7 @@ function openAboutModal() {
 // 5. DECK & GAME LOOP HELPERS
 // ==========================================
 function generateDeck() {
-    const tList = GAME_DATA[currentLang].topicsMaster;
+    const tList = getActiveTopics(currentLang);
     const lList = GAME_DATA[currentLang].lettersMaster;
     const deck = [];
     for (let t of tList) {
