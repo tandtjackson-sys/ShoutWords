@@ -399,7 +399,7 @@
             --btn-red: #c62828;
         }
 
-
+        * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -1295,14 +1295,35 @@ footer {
                     <span>🇪🇸 Español</span>
                 </button>
 
-                <button id="open-about-btn" class="rules-toggle-btn" onclick="openAboutModal()">
-                    <span id="aboutText">📖 About</span>
+                <button id="categories-btn" class="rules-toggle-btn" onclick="toggleCategoryPanel()">
+                    <span id="categoriesText">🎯 Categories</span>
                 </button>
 
                 <button class="rules-toggle-btn" id="fullscreenToggleBtn" onclick="toggleFullScreen()">
                     <span id="fullscreenText">🖵 Fullscreen</span>
                 </button>
             </div>
+
+            <!-- CATEGORIES DRAWER (placed cleanly below button bar) -->
+            <section class="rules-card" id="categoryPanel" style="display: none; padding: 14px; margin: 10px auto; max-width: 600px; background: rgba(15, 23, 42, 0.94); color: #f8fafc; border-radius: 12px; border: 1px solid #334155; box-shadow: 0 4px 12px rgba(0,0,0,0.4); text-align: center;">
+                <div id="categoryPanelTitle" style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 10px; font-weight: 600;">
+                    Choose a Category Deck (Classic Mode):
+                </div>
+                <div id="categoryDeckButtons" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;">
+                    <button type="button" class="rules-toggle-btn category-deck-btn active" data-deck="all" onclick="selectCategoryDeck('all')" style="border-color: #00f0ff; color: #ffffff;">
+                        ✨ All Categories
+                    </button>
+                    <button type="button" class="rules-toggle-btn category-deck-btn" data-deck="kids" onclick="selectCategoryDeck('kids')">
+                        🧸 Kids &amp; Family
+                    </button>
+                    <button type="button" class="rules-toggle-btn category-deck-btn" data-deck="christian" onclick="selectCategoryDeck('christian')">
+                        ✝️ Christian / Bible
+                    </button>
+                    <button type="button" class="rules-toggle-btn category-deck-btn" data-deck="mexican" onclick="selectCategoryDeck('mexican')">
+                        🌮 Mexican Culture
+                    </button>
+                </div>
+            </section>
 
             <!-- RULES CARD (placed cleanly below button bar) -->
             <section class="rules-card" id="rulesCard" style="display: none; padding: 15px; margin: 10px auto; max-width: 600px; background: #1e293b; color: #f8fafc; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
@@ -1383,6 +1404,52 @@ footer {
             </div>
 
             <script>
+            window.selectedCategoryDeck = window.selectedCategoryDeck || 'all';
+
+            function toggleCategoryPanel() {
+                const panel = document.getElementById('categoryPanel');
+                if (panel) {
+                    panel.style.display = (panel.style.display === 'none') ? 'block' : 'none';
+                }
+            }
+
+            function selectCategoryDeck(deckKey) {
+                window.selectedCategoryDeck = deckKey;
+
+                document.querySelectorAll('.category-deck-btn').forEach(btn => {
+                    const isSelected = btn.getAttribute('data-deck') === deckKey;
+                    btn.classList.toggle('active', isSelected);
+                    btn.style.borderColor = isSelected ? '#00f0ff' : '';
+                    btn.style.color = isSelected ? '#ffffff' : '';
+                });
+
+                const labelMapEn = {
+                    all: '🎯 Categories',
+                    kids: '🧸 Kids & Family',
+                    christian: '✝️ Christian',
+                    mexican: '🌮 Mexican'
+                };
+                const labelMapEs = {
+                    all: '🎯 Categorías',
+                    kids: '🧸 Niños y Familia',
+                    christian: '✝️ Cristiano',
+                    mexican: '🌮 Cultura Mexicana'
+                };
+
+                const isEs = (window.currentLang === 'es');
+                const btnText = document.getElementById('categoriesText');
+                if (btnText) {
+                    btnText.innerText = (isEs ? labelMapEs : labelMapEn)[deckKey] || (isEs ? '🎯 Categorías' : '🎯 Categories');
+                }
+
+                if (typeof window.resetClassicDeckForCategory === 'function') {
+                    window.resetClassicDeckForCategory(deckKey);
+                }
+
+                const panel = document.getElementById('categoryPanel');
+                if (panel) panel.style.display = 'none';
+            }
+
             function toggleRoomPanel() {
                 const panel = document.getElementById('roomPanel');
                 if (panel) {
@@ -1615,6 +1682,6 @@ footer {
 </div>
 
     <!-- MAIN SCRIPT TAG -->
-    <script src="script.js?v=10.32"></script>
+    <script src="script.js?v=10.35"></script>
 </body>
 </html>
