@@ -190,7 +190,61 @@ const GAME_DATA = {
             "A villain, bad guy or monster!", "Something that smells good!", "Something that smells bad!",
             "A place you go on a date!", "Something with wheels!", "Something a mechanic uses!",
             "Something soft!", "Something heavy!"
-        ]
+        ],
+        categoryDecks: {
+            kids: [
+                // Kid-friendly favorites from topicsMaster + fresh Kids prompts
+                "Any animal!", "A cartoon character!", "A superhero!", "A flavor of ice cream!",
+                "A candy!", "A fruit!", "A vegetable!", "A breakfast cereal!", "A pizza topping!",
+                "A dog breed!", "Something in an ocean!", "Something red, yellow or blue!",
+                "Something round!", "Something soft!", "Something sticky!", "Something shiny!",
+                "A Halloween costume!", "A board game or video game!", "Something found in a classroom!",
+                "A toy or playground item!", "A dinosaur or prehistoric creature!", "An animal that lives on a farm!",
+                "Something you see at a zoo!", "A Disney or animated movie!", "Something you wear in winter!",
+                "A color or shade!", "Something that bounces!", "A school subject!",
+                "Something you put in a backpack!", "A fairy tale or storybook character!",
+                "An insect or bug!", "Something you eat at a birthday party!", "A bird!",
+                "Something that flies!", "A shape or number word!"
+            ],
+            christian: [
+                "A book of the Bible!", "A person or character in the Bible!", "A place or city in the Bible!",
+                "An animal mentioned in the Bible!", "A miracle in the Bible!", "A parable or Bible story!",
+                "A disciple or apostle!", "An Old Testament prophet or king!", "A Christian hymn or worship song!",
+                "Something you see inside a church!", "A fruit of the Spirit or Christian virtue!",
+                "Something associated with Christmas!", "Something associated with Easter!",
+                "A biblical weapon, armor piece, or object!", "A Christian holiday or celebration!",
+                "Something God created in Genesis!", "A prayer request or blessing!",
+                "A missionary, pastor, or Christian leader!", "A Bible verse topic (love, faith, hope)!",
+                "Something Noah might have seen on the Ark!", "A gift brought to baby Jesus or a nativity item!",
+                "A church activity or ministry!", "Something made of wood!", "A musical instrument!",
+                "A holiday or celebration!", "A famous landmark!", "Something in the night sky!",
+                "A well-known person (past or present!)", "A type of flower or plant!", "Something you find in nature!"
+            ],
+            mexican: [
+                "A Mexican food or dish!", "A taco topping or salsa ingredient!", "A Mexican city or state!",
+                "A Mexican holiday or fiesta tradition!", "A famous Mexican artist, singer, or actor!",
+                "A traditional Mexican drink!", "A Spanish word everyone knows!", "Something at a quinceañera or fiesta!",
+                "A Mexican candy or sweet treat!", "A famous Mexican landmark or beach!",
+                "A Mexican sport or lucha libre term!", "Something from Mexican history or culture!",
+                "A fruit!", "A vegetable!", "A musical instrument!", "A holiday or celebration!",
+                "A famous athlete (past or present!)", "A famous musician or band!", "Something you find at a beach!",
+                "A country!", "Any city in the world!", "A flavor of ice cream!", "A snack food!",
+                "Something hot!", "Clothing or accessories!", "A type of flower or plant!",
+                "Something you yell or scream!", "A nickname!"
+            ],
+            school: [
+                "A state in the U S A!", "A country!", "Any city in the world!", "A famous landmark!",
+                "Something found in a classroom!", "A part of the human body!", "Something in the night sky!",
+                "Something in an ocean!", "A type of flower or plant!", "Any animal!",
+                "A well-known person (past or present!)", "A compound word!", "A word with double letters!",
+                "A word that rhymes with 'thing'!", "A word that rhymes with 'sky'!", "A word that rhymes with 'day'!",
+                "A U.S. President!", "A planet, moon, or space term!", "A science or chemistry word!",
+                "A historical event or era!", "A famous author or book title!", "A math or geometry term!",
+                "A river, mountain, or ocean!", "A profession or job!", "A musical instrument!",
+                "An invention or technology!", "A continent or world region!", "A dinosaur or extinct animal!",
+                "A weather or climate word!", "A government or civics term!"
+            ]
+        }
     },
     es: {
         code: "es-MX",
@@ -233,7 +287,60 @@ const GAME_DATA = {
             "¡Un villano, malo o monstruo!", "¡Algo que huele bien!", "¡Algo que huele mal!",
             "¡Un lugar para ir en una cita!", "¡Algo con ruedas!", "¡Una herramienta que usa un mecánico!",
             "¡Algo suave!", "¡Algo pesado!"
-        ]
+        ],
+        categoryDecks: {
+            kids: [
+                "¡Cualquier animal!", "¡Un personaje de dibujos animados!", "¡Un superhéroe!", "¡Un sabor de helado!",
+                "¡Un dulce o caramelo!", "¡Una fruta!", "¡Una verdura!", "¡Un cereal para el desayuno!", "¡Un ingrediente para pizza!",
+                "¡Una raza de perro!", "¡Algo que hay en un océano!", "¡Algo de color rojo, amarillo o azul!",
+                "¡Algo redondo!", "¡Algo suave!", "¡Algo pegajoso!", "¡Algo brillante!",
+                "¡Un disfraz de Halloween!", "¡Un juego de mesa o videojuego!", "¡Algo que hay en un salón de clases!",
+                "¡Un juguete o juego del parque!", "¡Un dinosaurio o animal prehistórico!", "¡Un animal de la granja!",
+                "¡Algo que ves en el zoológico!", "¡Una película animada o de Disney!", "¡Algo que usas en invierno!",
+                "¡Un color!", "¡Algo que rebota!", "¡Una materia de la escuela!",
+                "¡Algo que guardas en una mochila!", "¡Un personaje de cuento de hadas!",
+                "¡Un insecto o bicho!", "¡Algo que comes en una fiesta de cumpleaños!", "¡Un pájaro o ave!",
+                "¡Algo que vuela!", "¡Una figura geométrica o número!"
+            ],
+            christian: [
+                "¡Un libro de la Biblia!", "¡Un personaje de la Biblia!", "¡Un lugar o ciudad de la Biblia!",
+                "¡Un animal mencionado en la Biblia!", "¡Un milagro de la Biblia!", "¡Una parábola o historia bíblica!",
+                "¡Un discípulo o apóstol!", "¡Un profeta o rey del Antiguo Testamento!", "¡Un himno o canto cristiano!",
+                "¡Algo que ves dentro de una iglesia!", "¡Un fruto del Espíritu o virtud cristiana!",
+                "¡Algo relacionado con la Navidad!", "¡Algo relacionado con la Pascua o Semana Santa!",
+                "¡Un objeto o armadura bíblica!", "¡Un día festivo o celebración!",
+                "¡Algo que Dios creó en el Génesis!", "¡Una bendición o motivo de oración!",
+                "¡Un pastor, misionero o líder cristiano!", "¡Un tema bíblico (amor, fe, esperanza)!",
+                "¡Algo que Noé vio en el Arca!", "¡Un regalo o elemento del nacimiento de Jesús!",
+                "¡Una actividad de la iglesia!", "¡Algo hecho de madera!", "¡Un instrumento musical!",
+                "¡Un lugar o monumento famoso!", "¡Algo que ves en el cielo nocturno!",
+                "¡Una persona muy conocida (del pasado o presente)!", "¡Un tipo de flor o planta!", "¡Algo que encuentras en la naturaleza!"
+            ],
+            mexican: [
+                "¡Un platillo o comida típica mexicana!", "¡Un ingrediente para tacos o salsa!", "¡Un estado o ciudad de México!",
+                "¡Una fiesta o tradición mexicana!", "¡Un artista, cantante o actor mexicano famoso!",
+                "¡Una bebida tradicional mexicana!", "¡Algo típico de una quinceañera o fiesta!",
+                "¡Un dulce o postre mexicano!", "¡Una playa o lugar turístico de México!",
+                "¡Un término de lucha libre o deporte mexicano!", "¡Algo de la historia o cultura de México!",
+                "¡Una fruta!", "¡Una verdura!", "¡Un instrumento musical!", "¡Un día festivo o celebración!",
+                "¡Un atleta o deportista famoso (del pasado o presente)!", "¡Un músico o banda famosa!", "¡Algo que encuentras en la playa!",
+                "¡Un país!", "¡Cualquier ciudad del mundo!", "¡Un sabor de helado!", "¡Un bocadillo o snack!",
+                "¡Algo caliente!", "¡Ropa o accesorios!", "¡Un tipo de flor o planta!",
+                "¡Algo que gritas o chillás!", "¡Un apodo o sobrenombre!"
+            ],
+            school: [
+                "¡Un estado de EE. UU.!", "¡Un país!", "¡Cualquier ciudad del mundo!", "¡Un lugar o monumento famoso!",
+                "¡Algo que hay en un salón de clases!", "¡Una parte del cuerpo humano!", "¡Algo que ves en el cielo nocturno!",
+                "¡Algo que hay en un océano!", "¡Un tipo de flor o planta!", "¡Cualquier animal!",
+                "¡Una persona muy conocida (del pasado o presente)!", "¡Una palabra compuesta!", "¡Una palabra con letras dobles!",
+                "¡Una palabra que rime con 'día'!", "¡Una palabra que rime con 'pato'!",
+                "¡Un presidente o líder histórico!", "¡Un planeta, luna o término del espacio!", "¡Una palabra de ciencia o química!",
+                "¡Un evento o época histórica!", "¡Un autor famoso o título de libro!", "¡Un término de matemáticas o geometría!",
+                "¡Un río, montaña u océano!", "¡Un oficio u profesión!", "¡Un instrumento musical!",
+                "¡Un invento o tecnología!", "¡Un continente o región del mundo!", "¡Un dinosaurio o animal extinto!",
+                "¡Una palabra del clima o tiempo!", "¡Un término de gobierno o civismo!"
+            ]
+        }
     }
 };
 
