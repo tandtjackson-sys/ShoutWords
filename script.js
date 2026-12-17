@@ -1685,6 +1685,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
 window.activeUtterance = null;
 
+function pickShoutPromptVoice(langPrefix) {
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+
+    if (langPrefix === 'es') {
+        const preferredEs = ['Paulina', 'Monica', 'Google español', 'Sabina', 'Lucia'];
+        for (const name of preferredEs) {
+            const match = voices.find(v => v.lang && v.lang.startsWith('es') && v.name.includes(name));
+            if (match) return match;
+        }
+        return voices.find(v => v.lang && v.lang.startsWith('es') && v.localService)
+            || voices.find(v => v.lang && v.lang.startsWith('es'))
+            || null;
+    }
+
+    // English: prefer brighter, livelier voices before flat/dull local defaults
+    const preferredEn = [
+        'Google US English',
+        'Microsoft Aria',
+        'Samantha',
+        'Nicky',
+        'Microsoft Zira',
+        'Aaron',
+        'Evan',
+        'Microsoft Guy'
+    ];
+    for (const name of preferredEn) {
+        const match = voices.find(v => v.lang && v.lang.startsWith('en') && v.name.includes(name));
+        if (match) return match;
+    }
+
+    return voices.find(v => v.lang && v.lang.startsWith('en-US'))
+        || voices.find(v => v.lang && v.lang.startsWith('en'))
+        || null;
+}
+
 function speakPrompt(primaryTopic, secondaryTopic, letter) {
     if (typeof gameAudio !== 'undefined' && typeof gameAudio.unlock === 'function') {
         gameAudio.unlock();
@@ -1693,23 +1729,35 @@ function speakPrompt(primaryTopic, secondaryTopic, letter) {
     if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
 
-        const isDesktopBrowser = !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const ua = navigator.userAgent || '';
+        const isAndroid = /Android/i.test(ua);
+        const isDesktopBrowser = !/Android|iPhone|iPad|iPod/i.test(ua);
         const sec = secondaryTopic ? `, ${secondaryTopic}` : '';
+        const isEs = (window.currentLang === 'es');
+        const langCode = isEs ? 'es-MX' : 'en-US';
+        const langPrefix = isEs ? 'es' : 'en';
 
-        let fullAnnouncement = "";
-        let langCode = (window.currentLang === 'es') ? 'es-MX' : 'en-US';
-
-        if (window.currentLang === 'es') {
-            fullAnnouncement = `${primaryTopic}${sec}. Letra: ${letter}... ¡Grita ya!`;
-        } else {
-            fullAnnouncement = `${primaryTopic}${sec}. Starting with the letter: ${letter}... Shout it out!`;
-        }
+        // Tighter punctuation so desktop TTS doesn't add long ~0.3s pauses before the letter
+        const fullAnnouncement = isEs
+            ? `${primaryTopic}${sec}, letra ${letter}! ¡Grita ya!`
+            : `${primaryTopic}${sec}, starting with ${letter}! Shout it out!`;
 
         const utterance = new SpeechSynthesisUtterance(fullAnnouncement);
         window.activeUtterance = utterance;
         utterance.lang = langCode;
-        utterance.volume = 0.7;
-        utterance.rate = isDesktopBrowser ? 1.1 : 0.85;
+        utterance.volume = 1.0;
+
+        if (isAndroid) {
+            // Keep Android close to its already peppy default delivery
+            utterance.rate = isEs ? 0.95 : 0.92;
+            utterance.pitch = isEs ? 1.02 : 1.04;
+        } else if (isDesktopBrowser) {
+            utterance.rate = isEs ? 1.12 : 1.18;
+            utterance.pitch = isEs ? 1.05 : 1.12;
+        } else {
+            utterance.rate = 0.95;
+            utterance.pitch = 1.05;
+        }
 
         let hasSpoken = false;
 
@@ -1717,17 +1765,8 @@ function speakPrompt(primaryTopic, secondaryTopic, letter) {
             if (hasSpoken) return;
             hasSpoken = true;
 
-            const voices = window.speechSynthesis.getVoices();
-            if (voices && voices.length > 0) {
-                const langPrefix = (window.currentLang === 'es') ? 'es' : 'en';
-                const matchedVoice = voices.find(v => v.lang.startsWith(langPrefix) && v.localService)
-                                  || voices.find(v => v.lang.startsWith(langPrefix));
-                if (matchedVoice) utterance.voice = matchedVoice;
-            }
-
-            if (isDesktopBrowser) {
-                utterance.rate = 1.1;
-            }
+            const matchedVoice = pickShoutPromptVoice(langPrefix);
+            if (matchedVoice) utterance.voice = matchedVoice;
 
             let gameStarted = false;
             let failsafeTimer = null;
@@ -1741,8 +1780,8 @@ function speakPrompt(primaryTopic, secondaryTopic, letter) {
 
             const isFirstSpeech = !window.speechWarmedUp;
             window.speechWarmedUp = true;
-            const msPerChar = isDesktopBrowser ? 75 : 100;
-            const speechDurationMs = Math.max(isDesktopBrowser ? 3800 : 4600, fullAnnouncement.length * msPerChar + 2200);
+            const msPerChar = isDesktopBrowser ? 70 : 100;
+            const speechDurationMs = Math.max(isDesktopBrowser ? 3600 : 4600, fullAnnouncement.length * msPerChar + 2000);
             const coldStartGraceMs = isFirstSpeech ? 2800 : 800;
 
             // Start the full speech-duration failsafe once audio actually begins speaking
@@ -1764,6 +1803,35 @@ function speakPrompt(primaryTopic, secondaryTopic, letter) {
             utterance.onerror = () => triggerStartOnce();
 
             // Initial watchdog in case speechSynthesis never fires onstart
+            failsafeTimer = setTimeout(() => {
+                if (!gameStarted) {
+                    window.speechSynthesis.cancel();
+                    triggerStartOnce();
+                }
+            }, coldStartGraceMs + speechDurationMs);
+
+            try {
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {
+                triggerStartOnce();
+            }
+        };
+
+        if (window.speechSynthesis.getVoices().length > 0) {
+            assignVoiceAndSpeak();
+        } else {
+            const onVoicesReady = () => {
+                window.speechSynthesis.removeEventListener('voiceschanged', onVoicesReady);
+                assignVoiceAndSpeak();
+            };
+            window.speechSynthesis.addEventListener('voiceschanged', onVoicesReady);
+            setTimeout(() => {
+                window.speechSynthesis.removeEventListener('voiceschanged', onVoicesReady);
+                assignVoiceAndSpeak();
+            }, 400);
+        }
+    }
+}
             failsafeTimer = setTimeout(() => {
                 if (!gameStarted) {
                     window.speechSynthesis.cancel();
