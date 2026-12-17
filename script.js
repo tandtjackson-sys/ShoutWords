@@ -1573,16 +1573,7 @@ function startNewRound() {
 
     if (letterEl) {
         letterEl.innerText = nextCard.letter;
-    }
-
-    if (typeof refreshAds === 'function') {
-        refreshAds();
-    }
-
-    isRoundActive = true;
-}
-
-    if (typeof refreshAds === 'function') {
+    }if (typeof refreshAds === 'function') {
         refreshAds();
     }
 
@@ -1593,6 +1584,7 @@ function unlockIOSAudio() {
     if (typeof gameAudio !== 'undefined' && typeof gameAudio.unlock === 'function') {
         gameAudio.unlock();
     }
+}
 
     if (typeof iosUnlocked !== 'undefined' && iosUnlocked) return;
 
