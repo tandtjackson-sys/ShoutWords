@@ -485,27 +485,49 @@ function drawNextCombo(lang = currentLang) {
 }
 
 function syncLanguageDeck(lang) {
-    currentLang = GAME_DATA[lang] ? lang : "en";
-    window.currentLang = currentLang;
-    topicsMaster = getActiveTopics(currentLang);
-    lettersMaster = GAME_DATA[currentLang].lettersMaster;
+    const resolvedLang = GAME_DATA[lang] ? lang : "en";
+    currentLang = resolvedLang;
+    window.currentLang = resolvedLang;
+
+    topicsMaster = getActiveTopics(resolvedLang);
+    window.topicsMaster = topicsMaster;
+    lettersMaster = (GAME_DATA[resolvedLang] && GAME_DATA[resolvedLang].lettersMaster) || GAME_DATA.en.lettersMaster;
+
     comboDeck = [];
+    const storageKey = getComboStorageKey(resolvedLang);
 
     try {
-        const saved = JSON.parse(localStorage.getItem(getComboStorageKey(currentLang)) || "[]");
-        if (Array.isArray(saved)) {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        if (Array.isArray(saved) && saved.length > 0) {
             comboDeck = saved;
         }
     } catch (_) {
         comboDeck = [];
     }
+
+    if (comboDeck.length === 0) {
+        comboDeck = buildShuffledComboDeck(resolvedLang);
+        try {
+            localStorage.setItem(storageKey, JSON.stringify(comboDeck));
+        } catch (_) {}
+    }
+
+    if ((typeof isRoundActive === 'undefined' || !isRoundActive) && typeof renderCurrentLanguagePrompt === 'function') {
+        renderCurrentLanguagePrompt();
+    }
 }
 
 window.resetClassicDeckForCategory = function(deckKey) {
+    const resolvedLang = window.currentLang || currentLang || "en";
     window.selectedCategoryDeck = deckKey || 'all';
-    topicsMaster = getActiveTopics(currentLang);
+    topicsMaster = getActiveTopics(resolvedLang);
     window.topicsMaster = topicsMaster;
-    comboDeck = generateDeck();
+
+    const storageKey = getComboStorageKey(resolvedLang);
+    comboDeck = buildShuffledComboDeck(resolvedLang);
+    try {
+        localStorage.setItem(storageKey, JSON.stringify(comboDeck));
+    } catch (_) {}
 };
 
 // ==========================================
@@ -909,15 +931,28 @@ function applyRoomBarLanguage(lang) {
 function switchLanguage(langCode) {
     if (!GAME_DATA[langCode]) return;
 
-    const activeLang = syncLanguageState(langCode);
+    const activeLang = (typeof syncLanguageState === 'function')
+        ? syncLanguageState(langCode)
+        : (langCode === 'es' ? 'es' : 'en');
 
+    currentLang = activeLang;
+    window.currentLang = activeLang;
     window.lettersMaster = GAME_DATA[activeLang].lettersMaster;
     window.topicsMaster = getActiveTopics(activeLang);
     topicsMaster = window.topicsMaster;
     lettersMaster = window.lettersMaster;
 
-    // Reset combo deck so it draws exclusively from the new language & active deck
-    comboDeck = generateDeck();
+    if (typeof buildShuffledComboDeck === 'function') {
+        comboDeck = buildShuffledComboDeck(activeLang);
+    } else if (typeof generateDeck === 'function') {
+        comboDeck = generateDeck(activeLang);
+    }
+
+    if (typeof getComboStorageKey === 'function') {
+        try {
+            localStorage.setItem(getComboStorageKey(activeLang), JSON.stringify(comboDeck));
+        } catch (_) {}
+    }
 
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     if (typeof stopEverything === 'function') stopEverything();
@@ -926,12 +961,15 @@ function switchLanguage(langCode) {
     const promptEl = document.getElementById('promptDisplay') || document.getElementById('topic-display') || document.getElementById('topic');
     const activeTopic = window.currentActiveTopic || (typeof currentActiveTopic !== 'undefined' ? currentActiveTopic : '');
     if (promptEl && activeTopic) {
-        if (activeLang === 'es' && GAME_DATA['en'] && GAME_DATA['es']) {
-            let idx = GAME_DATA['en'].topicsMaster.indexOf(activeTopic);
-            if (idx === -1) idx = GAME_DATA['es'].topicsMaster.indexOf(activeTopic);
+        const enList = getActiveTopics('en');
+        const esList = getActiveTopics('es');
 
-            const englishTopic = (idx !== -1 && GAME_DATA['en'].topicsMaster[idx]) ? GAME_DATA['en'].topicsMaster[idx] : activeTopic;
-            const spanishTopic = (idx !== -1 && GAME_DATA['es'].topicsMaster[idx]) ? GAME_DATA['es'].topicsMaster[idx] : activeTopic;
+        if (activeLang === 'es') {
+            let idx = enList.indexOf(activeTopic);
+            if (idx === -1) idx = esList.indexOf(activeTopic);
+
+            const englishTopic = (idx !== -1 && enList[idx]) ? enList[idx] : activeTopic;
+            const spanishTopic = (idx !== -1 && esList[idx]) ? esList[idx] : activeTopic;
 
             window.currentActiveTopic = spanishTopic;
 
@@ -940,8 +978,10 @@ function switchLanguage(langCode) {
                 <div style="font-size: 1.5rem; color: #cbd5e1; opacity: 0.9; text-align: center; width: 100%;">(${englishTopic})</div>
             `;
         } else {
-            let idx = GAME_DATA['es'] ? GAME_DATA['es'].topicsMaster.indexOf(activeTopic) : -1;
-            const englishTopic = (idx !== -1 && GAME_DATA['en'].topicsMaster[idx]) ? GAME_DATA['en'].topicsMaster[idx] : activeTopic;
+            let idx = esList.indexOf(activeTopic);
+            if (idx === -1) idx = enList.indexOf(activeTopic);
+
+            const englishTopic = (idx !== -1 && enList[idx]) ? enList[idx] : activeTopic;
 
             window.currentActiveTopic = englishTopic;
 
@@ -953,7 +993,7 @@ function switchLanguage(langCode) {
     // ----------------------------------
 
     updateHeaderLogoLanguage(activeLang);
-    updateStaticUI();
+    if (typeof updateStaticUI === 'function') updateStaticUI();
     updateLanguage(activeLang);
     applyRoomBarLanguage(activeLang);
     if (typeof applyFooterLanguage === 'function') applyFooterLanguage(activeLang);
