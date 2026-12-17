@@ -1539,17 +1539,23 @@ function startNewRound() {
         promptEl.style.justifyContent = 'center';
 
         if (lang === 'es' && typeof GAME_DATA !== 'undefined' && GAME_DATA['en'] && GAME_DATA['es']) {
-            let idx = GAME_DATA['en'].topicsMaster ? GAME_DATA['en'].topicsMaster.indexOf(nextCard.topic) : -1;
-            if (idx === -1 && GAME_DATA['es'].topicsMaster) {
-                idx = GAME_DATA['es'].topicsMaster.indexOf(nextCard.topic);
-            }
+            const deckKey = window.selectedCategoryDeck || 'all';
+            const enPool = (deckKey !== 'all' && GAME_DATA['en'].categoryDecks && Array.isArray(GAME_DATA['en'].categoryDecks[deckKey]))
+                ? GAME_DATA['en'].categoryDecks[deckKey]
+                : (GAME_DATA['en'].topicsMaster || []);
+            const esPool = (deckKey !== 'all' && GAME_DATA['es'].categoryDecks && Array.isArray(GAME_DATA['es'].categoryDecks[deckKey]))
+                ? GAME_DATA['es'].categoryDecks[deckKey]
+                : (GAME_DATA['es'].topicsMaster || []);
 
-            const spanishTopic = (idx !== -1 && GAME_DATA['es'].topicsMaster[idx])
-                ? GAME_DATA['es'].topicsMaster[idx]
+            let idx = enPool.indexOf(nextCard.topic);
+            if (idx === -1) idx = esPool.indexOf(nextCard.topic);
+
+            const spanishTopic = (idx !== -1 && esPool[idx])
+                ? esPool[idx]
                 : (nextCard.topicEs || nextCard.topic);
 
-            const englishTopic = (idx !== -1 && GAME_DATA['en'].topicsMaster[idx])
-                ? GAME_DATA['en'].topicsMaster[idx]
+            const englishTopic = (idx !== -1 && enPool[idx])
+                ? enPool[idx]
                 : (nextCard.topicEn || nextCard.topic);
 
             window.currentActiveTopic = spanishTopic;
