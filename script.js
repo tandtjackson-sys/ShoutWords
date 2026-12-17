@@ -1585,7 +1585,7 @@ function unlockIOSAudio() {
         gameAudio.unlock();
     }
 
-    if (typeof iosUnlocked !== 'undefined' && iosUnlocked) return;
+    if (typeof window.iosUnlocked !== 'undefined' && window.iosUnlocked) return;
 
     if (typeof sounds !== 'undefined') {
         Object.values(sounds).forEach(audio => {
@@ -1595,7 +1595,6 @@ function unlockIOSAudio() {
             }).catch(() => {});
         });
     }
-}
 
     // Wake up SpeechSynthesis cleanly only on iOS Safari where gesture unlock is required
     const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
