@@ -61,6 +61,39 @@ function getActiveTopics(lang = window.currentLang || "en") {
     return data.topicsMaster;
 }
 
+function pickBestAnnouncerVoice(lang = 'en') {
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+
+    if (lang === 'es') {
+        const preferredEs = ['Paulina', 'Monica', 'Google español', 'Sabina', 'Lucia'];
+        for (const name of preferredEs) {
+            const match = voices.find(v => v.lang && v.lang.startsWith('es') && v.name.includes(name));
+            if (match) return match;
+        }
+        return voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es')) || null;
+    }
+
+    // English: prefer livelier, more natural voices over flat defaults
+    const preferredEn = [
+        'Google US English',
+        'Samantha',
+        'Aaron',
+        'Nicky',
+        'Evan',
+        'Microsoft Aria',
+        'Microsoft Guy',
+        'Microsoft Zira'
+    ];
+    for (const name of preferredEn) {
+        const match = voices.find(v => v.lang && v.lang.startsWith('en') && v.name.includes(name));
+        if (match) return match;
+    }
+    return voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-us'))
+        || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'))
+        || null;
+}
+
 function speakGameText(text) {
     if (!('speechSynthesis' in window)) {
         console.log("Speech synthesis not supported in this browser.");
@@ -70,12 +103,19 @@ function speakGameText(text) {
     // 1. Clear any stuck queues or overlapping speech
     window.speechSynthesis.cancel();
 
+    const lang = window.currentLang || (typeof currentLang !== 'undefined' ? currentLang : 'en');
+    const isEs = (lang === 'es');
+
     const utterance = new SpeechSynthesisUtterance(text);
 
-    // 2. Dynamically set language (es-MX for Spanish, en-US for English)
-    utterance.lang = ((window.currentLang || currentLang) === 'es') ? 'es-MX' : 'en-US';
-    utterance.rate = 1.1;  // Snappy pacing for gameplay
-    utterance.pitch = 1.0;
+    // 2. Dynamically set language, voice, and peppy game-show pacing
+    utterance.lang = isEs ? 'es-MX' : 'en-US';
+    utterance.rate = isEs ? 1.12 : 1.16;  // Upbeat, brisk game-show energy
+    utterance.pitch = isEs ? 1.05 : 1.12;
+    utterance.volume = 1.0;
+
+    const voice = pickBestAnnouncerVoice(lang);
+    if (voice) utterance.voice = voice;
 
     // 3. CRITICAL iOS FIX: Hold a global reference to prevent garbage collection
     window.activeUtterance = utterance;
