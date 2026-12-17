@@ -2016,13 +2016,10 @@ function startTimer() {
                 }
             }, 1500));
 
-            if (typeof gameAudio !== 'undefined' && gameAudio) {
+           if (typeof gameAudio !== 'undefined' && gameAudio) {
                 gameAudio.stopAll();
-                if (typeof gameAudio.playSting === 'function') {
-                    gameAudio.playSting();
-                }
             }
-            playShoutTing(3, 500);
+            playStingCount(3, 330);
 
             const playBtn = document.getElementById('playBtn') || document.getElementById('start-btn');
             if (playBtn) {
