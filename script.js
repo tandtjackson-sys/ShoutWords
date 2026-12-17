@@ -1870,7 +1870,7 @@ function triggerGameStart() {
             }
         }, 1000);
     }
-    playShoutTing(1);
+    playStingCount(1);
     startTimer();
 }
 
