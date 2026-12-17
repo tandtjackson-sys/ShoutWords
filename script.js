@@ -1840,45 +1840,21 @@ function speakPrompt(primaryTopic, secondaryTopic, letter) {
     }
 }
 }
-function playShoutTing(times = 1, spacingMs = 500) {
+function playStingCount(times = 1, spacingMs = 330) {
     const count = Math.max(1, times);
+    if (typeof gameAudio === 'undefined' || !gameAudio || typeof gameAudio.playSting !== 'function') {
+        return;
+    }
 
-    const triggerSingleTing = () => {
-        try {
-            if (typeof gameAudio !== 'undefined' && gameAudio) {
+    for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+            try {
                 if (typeof gameAudio.unlock === 'function') {
                     gameAudio.unlock();
                 }
-                if (gameAudio.ctx) {
-                    const ctx = gameAudio.ctx;
-                    const now = ctx.currentTime;
-
-                    const freqs = [1760, 2637];
-                    freqs.forEach((freq, idx) => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = idx === 0 ? 'sine' : 'triangle';
-                        osc.frequency.setValueAtTime(freq, now);
-                        osc.frequency.exponentialRampToValueAtTime(freq * 0.992, now + 0.35);
-
-                        const peak = idx === 0 ? 0.22 : 0.08;
-                        gain.gain.setValueAtTime(0.0001, now);
-                        gain.gain.exponentialRampToValueAtTime(peak, now + 0.008);
-                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
-
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
-
-                        osc.start(now);
-                        osc.stop(now + 0.38);
-                    });
-                }
-            }
-        } catch (e) {}
-    };
-
-    for (let i = 0; i < count; i++) {
-        setTimeout(triggerSingleTing, i * spacingMs);
+                gameAudio.playSting();
+            } catch (e) {}
+        }, i * spacingMs);
     }
 }
 
