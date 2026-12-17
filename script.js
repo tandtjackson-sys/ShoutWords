@@ -1831,6 +1831,7 @@ function speakPrompt(primaryTopic, secondaryTopic, letter) {
         }, 400);
     }
 }
+}
 function triggerGameStart() {
     const mainContainer = document.querySelector('.game-card') || document.querySelector('.prompt-box') || document.querySelector('main') || document.querySelector('.container');
     if (mainContainer) {
