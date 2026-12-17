@@ -1826,45 +1826,11 @@ function speakPrompt(primaryTopic, secondaryTopic, letter) {
             };
             window.speechSynthesis.addEventListener('voiceschanged', onVoicesReady);
             setTimeout(() => {
-                window.speechSynthesis.removeEventListener('voiceschanged', onVoicesReady);
-                assignVoiceAndSpeak();
-            }, 400);
-        }
-    }
-}
-            failsafeTimer = setTimeout(() => {
-                if (!gameStarted) {
-                    window.speechSynthesis.cancel();
-                    triggerStartOnce();
-                }
-            }, coldStartGraceMs + speechDurationMs);
-
-            try {
-                window.speechSynthesis.speak(utterance);
-            } catch (e) {
-                triggerStartOnce();
-            }
-        };
-
-        if (window.speechSynthesis.getVoices().length > 0) {
+              window.speechSynthesis.removeEventListener('voiceschanged', onVoicesReady);
             assignVoiceAndSpeak();
-        } else {
-            const onVoicesReady = () => {
-                window.speechSynthesis.removeEventListener('voiceschanged', onVoicesReady);
-                assignVoiceAndSpeak();
-            };
-            window.speechSynthesis.addEventListener('voiceschanged', onVoicesReady);
-
-            setTimeout(() => {
-                window.speechSynthesis.removeEventListener('voiceschanged', onVoicesReady);
-                assignVoiceAndSpeak();
-            }, 100);
-        }
-    } else {
-        triggerGameStart();
+        }, 400);
     }
 }
-
 function triggerGameStart() {
     const mainContainer = document.querySelector('.game-card') || document.querySelector('.prompt-box') || document.querySelector('main') || document.querySelector('.container');
     if (mainContainer) {
