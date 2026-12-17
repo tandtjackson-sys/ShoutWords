@@ -1840,6 +1840,48 @@ function speakPrompt(primaryTopic, secondaryTopic, letter) {
     }
 }
 }
+function playShoutTing(times = 1, spacingMs = 500) {
+    const count = Math.max(1, times);
+
+    const triggerSingleTing = () => {
+        try {
+            if (typeof gameAudio !== 'undefined' && gameAudio) {
+                if (typeof gameAudio.unlock === 'function') {
+                    gameAudio.unlock();
+                }
+                if (gameAudio.ctx) {
+                    const ctx = gameAudio.ctx;
+                    const now = ctx.currentTime;
+
+                    const freqs = [1760, 2637];
+                    freqs.forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = idx === 0 ? 'sine' : 'triangle';
+                        osc.frequency.setValueAtTime(freq, now);
+                        osc.frequency.exponentialRampToValueAtTime(freq * 0.992, now + 0.35);
+
+                        const peak = idx === 0 ? 0.22 : 0.08;
+                        gain.gain.setValueAtTime(0.0001, now);
+                        gain.gain.exponentialRampToValueAtTime(peak, now + 0.008);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+
+                        osc.start(now);
+                        osc.stop(now + 0.38);
+                    });
+                }
+            }
+        } catch (e) {}
+    };
+
+    for (let i = 0; i < count; i++) {
+        setTimeout(triggerSingleTing, i * spacingMs);
+    }
+}
+
 function triggerGameStart() {
     const mainContainer = document.querySelector('.game-card') || document.querySelector('.prompt-box') || document.querySelector('main') || document.querySelector('.container');
     if (mainContainer) {
@@ -1852,6 +1894,7 @@ function triggerGameStart() {
             }
         }, 1000);
     }
+    playShoutTing(1);
     startTimer();
 }
 
@@ -2003,6 +2046,7 @@ function startTimer() {
                     gameAudio.playSting();
                 }
             }
+            playShoutTing(3, 500);
 
             const playBtn = document.getElementById('playBtn') || document.getElementById('start-btn');
             if (playBtn) {
