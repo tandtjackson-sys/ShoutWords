@@ -61,6 +61,184 @@ function getActiveTopics(lang = window.currentLang || "en") {
     return data.topicsMaster;
 }
 
+const TOPIC_PAIRS_EN_TO_ES = {
+    "A famous actor!": "¡Un actor o actriz famoso/a!",
+    "An item in a refrigerator!": "¡Un alimento en el refrigerador!",
+    "An item found in most offices!": "¡Un objeto que hay en una oficina!",
+    "A fast food chain!": "¡Una cadena de comida rápida!",
+    "A superhero!": "¡Un superhéroe!",
+    "Something you find in a bathroom!": "¡Algo que encuentras en el baño!",
+    "A part of a car!": "¡Una parte de un automóvil!",
+    "Something that makes noise!": "¡Algo que hace ruido!",
+    "A title of a TV show!": "¡El título de un programa de TV!",
+    "A movie title!": "¡El título de una película!",
+    "A breakfast food!": "¡Un alimento para el desayuno!",
+    "Something in a hardware store!": "¡Algo que venden en una ferretería!",
+    "A musical instrument!": "¡Un instrumento musical!",
+    "A sport or game!": "¡Un deporte o juego!",
+    "A state in the U S A!": "¡Un estado de EE. UU.!",
+    "Any animal!": "¡Cualquier animal!",
+    "A pizza topping!": "¡Un ingrediente para pizza!",
+    "A brand or name of a car!": "¡Una marca de autos!",
+    "A fictional character!": "¡Un personaje ficticio!",
+    "A well-known person (past or present!)": "¡Una persona muy conocida (del pasado o presente)!",
+    "Something you shouldn't touch with your bare hands!": "¡Algo que no debes tocar con las manos desnudas!",
+    "A Halloween costume!": "¡Un disfraz de Halloween!",
+    "Something that makes you tired or exhausted!": "¡Algo que te hace sentir cansado o agotado!",
+    "A board game or video game!": "¡Un juego de mesa o videojuego!",
+    "A profession or job!": "¡Un oficio u profesión!",
+    "A country!": "¡Un país!",
+    "Something you yell or scream!": "¡Algo que gritas o chillás!",
+    "A flavor of ice cream!": "¡Un sabor de helado!",
+    "Something found in a classroom!": "¡Algo que hay en un salón de clases!",
+    "A candy!": "¡Un dulce o caramelo!",
+    "Something shiny!": "¡Algo brillante!",
+    "A part of the human body!": "¡Una parte del cuerpo humano!",
+    "Something in the night sky!": "¡Algo que ves en el cielo nocturno!",
+    "A vegetable!": "¡Una verdura!",
+    "A word that rhymes with 'thing'!": "¡Una palabra que rime con 'día'!",
+    "A fruit!": "¡Una fruta!",
+    "Something you find at a beach!": "¡Algo que encuentras en la playa!",
+    "A restaurant chain!": "¡Una cadena de restaurantes!",
+    "Something you find at a gym!": "¡Algo que encuentras en un gimnasio!",
+    "Something you find at a wedding!": "¡Algo que encuentras en una boda!",
+    "Something found in a purse or wallet!": "¡Algo que encuentras en una cartera o billetera!",
+    "A household chore!": "¡Una tarea del hogar!",
+    "Something you drink!": "¡Algo que bebes!",
+    "A word that rhymes with 'sky'!": "¡Una palabra que rime con 'pato'!",
+    "A word with double letters!": "¡Una palabra con letras dobles!",
+    "Something that uses electricity!": "¡Algo que usa electricidad!",
+    "Any city in the world!": "¡Cualquier ciudad del mundo!",
+    "A holiday or celebration!": "¡Un día festivo o celebración!",
+    "Something cold!": "¡Algo frío!",
+    "Something hot!": "¡Algo caliente!",
+    "Something fragile or breakable!": "¡Algo frágil o que se rompe fácil!",
+    "Something hairy!": "¡Algo peludo!",
+    "Something sharp!": "¡Algo afilado!",
+    "An item in a bakery!": "¡Un producto de panadería!",
+    "A famous athlete (past or present!)": "¡Un atleta o deportista famoso (del pasado o presente)!",
+    "A famous landmark!": "¡Un lugar o monumento famoso!",
+    "Something found in an attic!": "¡Algo que guardas en el ático!",
+    "A daily activity!": "¡Una actividad diaria!",
+    "A word that rhymes with 'duck'!": "¡Una palabra que rime con 'pato'!",
+    "Something found in a kitchen!": "¡Algo que encuentras en la cocina!",
+    "A nickname!": "¡Un apodo o sobrenombre!",
+    "Something sticky!": "¡Algo pegajoso!",
+    "A word that rhymes with 'day'!": "¡Una palabra que rime con 'día'!",
+    "A compound word!": "¡Una palabra compuesta!",
+    "A type of flower or plant!": "¡Un tipo de flor o planta!",
+    "Clothing or accessories!": "¡Ropa o accesorios!",
+    "A dangerous animal!": "¡Un animal peligroso!",
+    "Something you take on a camping trip!": "¡Algo que llevas a un campamento!",
+    "A cartoon character!": "¡Un personaje de dibujos animados!",
+    "Something red, yellow or blue!": "¡Algo de color rojo, amarillo o azul!",
+    "Something round!": "¡Algo redondo!",
+    "An item in a grocery store!": "¡Un producto de supermercado!",
+    "Something you find in nature!": "¡Algo que encuentras en la naturaleza!",
+    "A snack food!": "¡Un bocadillo o snack!",
+    "A famous company!": "¡Una empresa famosa!",
+    "Something made of wood!": "¡Algo hecho de madera!",
+    "Something you find at an airport!": "¡Algo que encuentras en un aeropuerto!",
+    "Something you find at a hospital!": "¡Algo que encuentras en un hospital!",
+    "Something made of metal!": "¡Algo hecho de metal!",
+    "A dog breed!": "¡Una raza de perro!",
+    "Something you buy at a gas station!": "¡Algo que compras en una gasolinera!",
+    "A song title!": "¡El título de una canción!",
+    "A famous musician or band!": "¡Un músico o banda famosa!",
+    "Something you plug in!": "¡Algo que se conecta a la corriente!",
+    "A word that rhymes with 'bite'!": "¡Una palabra que rime con 'pato'!",
+    "Something in an ocean!": "¡Algo que hay en un océano!",
+    "A breakfast cereal!": "¡Un cereal para el desayuno!",
+    "Something you do in summer!": "¡Algo que haces en verano!",
+    "A villain, bad guy or monster!": "¡Un villano, malo o monstruo!",
+    "Something that smells good!": "¡Algo que huele bien!",
+    "Something that smells bad!": "¡Algo que huele mal!",
+    "A place you go on a date!": "¡Un lugar para ir en una cita!",
+    "Something with wheels!": "¡Algo con ruedas!",
+    "Something a mechanic uses!": "¡Una herramienta que usa un mecánico!",
+    "Something soft!": "¡Algo suave!",
+    "Something heavy!": "¡Algo pesado!",
+    "A toy or playground item!": "¡Un juguete o juego del parque!",
+    "A dinosaur or prehistoric creature!": "¡Un dinosaurio o animal prehistórico!",
+    "An animal that lives on a farm!": "¡Un animal de la granja!",
+    "Something you see at a zoo!": "¡Algo que ves en el zoológico!",
+    "A Disney or animated movie!": "¡Una película animada o de Disney!",
+    "Something you wear in winter!": "¡Algo que usas en invierno!",
+    "A color or shade!": "¡Un color!",
+    "Something that bounces!": "¡Algo que rebota!",
+    "A school subject!": "¡Una materia de la escuela!",
+    "Something you put in a backpack!": "¡Algo que guardas en una mochila!",
+    "A fairy tale or storybook character!": "¡Un personaje de cuento de hadas!",
+    "An insect or bug!": "¡Un insecto o bicho!",
+    "Something you eat at a birthday party!": "¡Algo que comes en una fiesta de cumpleaños!",
+    "A bird!": "¡Un pájaro o ave!",
+    "Something that flies!": "¡Algo que vuela!",
+    "A shape or number word!": "¡Una figura geométrica o número!",
+    "A book of the Bible!": "¡Un libro de la Biblia!",
+    "A person or character in the Bible!": "¡Un personaje de la Biblia!",
+    "A place or city in the Bible!": "¡Un lugar o ciudad de la Biblia!",
+    "An animal mentioned in the Bible!": "¡Un animal mencionado en la Biblia!",
+    "A miracle in the Bible!": "¡Un milagro de la Biblia!",
+    "A parable or Bible story!": "¡Una parábola o historia bíblica!",
+    "A disciple or apostle!": "¡Un discípulo o apóstol!",
+    "An Old Testament prophet or king!": "¡Un profeta o rey del Antiguo Testamento!",
+    "A Christian hymn or worship song!": "¡Un himno o canto cristiano!",
+    "Something you see inside a church!": "¡Algo que ves dentro de una iglesia!",
+    "A fruit of the Spirit or Christian virtue!": "¡Un fruto del Espíritu o virtud cristiana!",
+    "Something associated with Christmas!": "¡Algo relacionado con la Navidad!",
+    "Something associated with Easter!": "¡Algo relacionado con la Pascua o Semana Santa!",
+    "A biblical weapon, armor piece, or object!": "¡Un objeto o armadura bíblica!",
+    "A Christian holiday or celebration!": "¡Un día festivo o celebración!",
+    "Something God created in Genesis!": "¡Algo que Dios creó en el Génesis!",
+    "A prayer request or blessing!": "¡Una bendición o motivo de oración!",
+    "A missionary, pastor, or Christian leader!": "¡Un pastor, misionero o líder cristiano!",
+    "A Bible verse topic (love, faith, hope)!": "¡Un tema bíblico (amor, fe, esperanza)!",
+    "Something Noah might have seen on the Ark!": "¡Algo que Noé vio en el Arca!",
+    "A gift brought to baby Jesus or a nativity item!": "¡Un regalo o elemento del nacimiento de Jesús!",
+    "A church activity or ministry!": "¡Una actividad de la iglesia!",
+    "A Mexican food or dish!": "¡Un platillo o comida típica mexicana!",
+    "A taco topping or salsa ingredient!": "¡Un ingrediente para tacos o salsa!",
+    "A Mexican city or state!": "¡Un estado o ciudad de México!",
+    "A Mexican holiday or fiesta tradition!": "¡Una fiesta o tradición mexicana!",
+    "A famous Mexican artist, singer, or actor!": "¡Un artista, cantante o actor mexicano famoso!",
+    "A traditional Mexican drink!": "¡Una bebida tradicional mexicana!",
+    "A Spanish word everyone knows!": "¡Una palabra en español que todos conocen!",
+    "Something at a quinceañera or fiesta!": "¡Algo típico de una quinceañera o fiesta!",
+    "A Mexican candy or sweet treat!": "¡Un dulce o postre mexicano!",
+    "A famous Mexican landmark or beach!": "¡Una playa o lugar turístico de México!",
+    "A Mexican sport or lucha libre term!": "¡Un término de lucha libre o deporte mexicano!",
+    "Something from Mexican history or culture!": "¡Algo de la historia o cultura de México!",
+    "A U.S. President!": "¡Un presidente o líder histórico!",
+    "A planet, moon, or space term!": "¡Un planeta, luna o término del espacio!",
+    "A science or chemistry word!": "¡Una palabra de ciencia o química!",
+    "A historical event or era!": "¡Un evento o época histórica!",
+    "A famous author or book title!": "¡Un autor famoso o título de libro!",
+    "A math or geometry term!": "¡Un término de matemáticas o geometría!",
+    "A river, mountain, or ocean!": "¡Un río, montaña u océano!",
+    "An invention or technology!": "¡Un invento o tecnología!",
+    "A continent or world region!": "¡Un continente o región del mundo!",
+    "A dinosaur or extinct animal!": "¡Un dinosaurio o animal extinto!",
+    "A weather or climate word!": "¡Una palabra del clima o tiempo!",
+    "A government or civics term!": "¡Un término de gobierno o civismo!"
+};
+
+const TOPIC_PAIRS_ES_TO_EN = Object.fromEntries(
+    Object.entries(TOPIC_PAIRS_EN_TO_ES).map(([enText, esText]) => [esText, enText])
+);
+
+function resolveTopicPair(topicText) {
+    const clean = String(topicText || "").trim();
+    if (!clean) return { enTopic: "", esTopic: "" };
+
+    if (TOPIC_PAIRS_EN_TO_ES[clean]) {
+        return { enTopic: clean, esTopic: TOPIC_PAIRS_EN_TO_ES[clean] };
+    }
+    if (TOPIC_PAIRS_ES_TO_EN[clean]) {
+        return { enTopic: TOPIC_PAIRS_ES_TO_EN[clean], esTopic: clean };
+    }
+    return { enTopic: clean, esTopic: clean };
+}
+
 function pickBestAnnouncerVoice(lang = 'en') {
     const voices = window.speechSynthesis.getVoices() || [];
     if (!voices.length) return null;
@@ -74,7 +252,6 @@ function pickBestAnnouncerVoice(lang = 'en') {
         return voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es')) || null;
     }
 
-    // English: prefer brighter, livelier voices before duller male voices on desktop
     const preferredEn = [
         'Google US English',
         'Microsoft Aria',
@@ -100,14 +277,12 @@ function speakGameText(text) {
         return;
     }
 
-    // 1. Clear any stuck queues or overlapping speech
     window.speechSynthesis.cancel();
 
     const lang = window.currentLang || (typeof currentLang !== 'undefined' ? currentLang : 'en');
     const isEs = (lang === 'es');
     const isAndroid = /Android/i.test(navigator.userAgent || '');
 
-    // 2. Trim heavy pause punctuation (, ... / ..) so desktop TTS doesn't drag between phrases
     const smoothText = String(text || '')
         .replace(/\.{2,}/g, '!')
         .replace(/,\s*starting with\s*,?/gi, ' starting with ')
@@ -115,16 +290,12 @@ function speakGameText(text) {
         .trim();
 
     const utterance = new SpeechSynthesisUtterance(smoothText);
-
-    // 3. Dynamically set language, voice, and pacing
     utterance.lang = isEs ? 'es-MX' : 'en-US';
 
     if (isAndroid) {
-        // Keep Android close to its already peppy default delivery
         utterance.rate = isEs ? 1.08 : 1.08;
         utterance.pitch = isEs ? 1.02 : 1.04;
     } else {
-        // Slightly brisker rate on desktop to tighten pauses without sounding rushed
         utterance.rate = isEs ? 1.12 : 1.18;
         utterance.pitch = isEs ? 1.05 : 1.10;
     }
@@ -133,7 +304,6 @@ function speakGameText(text) {
     const voice = pickBestAnnouncerVoice(lang);
     if (voice) utterance.voice = voice;
 
-    // 4. CRITICAL iOS FIX: Hold a global reference to prevent garbage collection
     window.activeUtterance = utterance;
 
     utterance.onend = () => {
@@ -145,17 +315,14 @@ function speakGameText(text) {
         window.activeUtterance = null;
     };
 
-    // 5. Fire speech
     window.speechSynthesis.speak(utterance);
 }
 
-// 1. File-free iOS audio unlock and initialization (No missing MP3 errors!)
 let iosAudioUnlocked = false;
 
 function unlockIOSAudio() {
     if (iosAudioUnlocked) return;
 
-    // Unlock native Web Audio engine
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (AudioContext) {
         const tempCtx = new AudioContext();
@@ -164,7 +331,6 @@ function unlockIOSAudio() {
         }
     }
 
-    // Play tiny silent audio data URI (zero 404 file errors)
     const silentAudio = new Audio("data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU2LjM2LjEwMAAAAAAAAAAAAAAA//OEAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAEAAABhQCFAw====");
     silentAudio.play().then(() => {
         iosAudioUnlocked = true;
@@ -182,7 +348,6 @@ window.currentLang = localStorage.getItem("wordblurts_lang") || "en";
 let lastAdRefreshTime = 0;
 const AD_REFRESH_INTERVAL = 35000;
 
-// Update Fullscreen button text based on current language and state
 function updateFullscreenBtnText() {
     const fsBtn = document.getElementById('fullscreenToggleBtn');
     if (fsBtn) {
@@ -974,30 +1139,18 @@ function switchLanguage(langCode) {
     const promptEl = document.getElementById('promptDisplay') || document.getElementById('topic-display') || document.getElementById('topic');
     const activeTopic = window.currentActiveTopic || (typeof currentActiveTopic !== 'undefined' ? currentActiveTopic : '');
     if (promptEl && activeTopic) {
-        const enList = getActiveTopics('en');
-        const esList = getActiveTopics('es');
+        const pair = resolveTopicPair(activeTopic);
+        const englishTopic = pair.enTopic || activeTopic;
+        const spanishTopic = pair.esTopic || activeTopic;
 
         if (activeLang === 'es') {
-            let idx = enList.indexOf(activeTopic);
-            if (idx === -1) idx = esList.indexOf(activeTopic);
-
-            const englishTopic = (idx !== -1 && enList[idx]) ? enList[idx] : activeTopic;
-            const spanishTopic = (idx !== -1 && esList[idx]) ? esList[idx] : activeTopic;
-
             window.currentActiveTopic = spanishTopic;
-
             promptEl.innerHTML = `
                 <div style="font-size: 2.0rem; font-weight: bold; color: #ffd700; margin-bottom: 6px; text-align: center; width: 100%; text-shadow: 0 2px 4px rgba(0,0,0,0.6);">${spanishTopic}</div>
                 <div style="font-size: 1.5rem; color: #cbd5e1; opacity: 0.9; text-align: center; width: 100%;">(${englishTopic})</div>
             `;
         } else {
-            let idx = esList.indexOf(activeTopic);
-            if (idx === -1) idx = enList.indexOf(activeTopic);
-
-            const englishTopic = (idx !== -1 && enList[idx]) ? enList[idx] : activeTopic;
-
             window.currentActiveTopic = englishTopic;
-
             promptEl.innerHTML = `
                 <div style="font-size: 1.8rem; font-weight: bold; color: #ffd700; text-align: center; width: 100%; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">${englishTopic}</div>
             `;
@@ -1059,7 +1212,6 @@ function updateStaticUI() {
         langToggleBtn.innerHTML = isEs ? "<span>🇺🇸 English</span>" : "<span>🇪🇸 Español</span>";
     }
 
-    // Translate Prompt Area if no active round has started yet
     const promptEl = document.getElementById('promptDisplay') || document.getElementById('topic-display') || document.getElementById('topic');
     if (promptEl && (!window.currentActiveTopic)) {
         promptEl.innerHTML = `
@@ -1069,7 +1221,6 @@ function updateStaticUI() {
         `;
     }
 
-    // Translate Rules Card (with default hidden display fix)
     const rulesCard = document.getElementById('rulesCard');
     if (rulesCard) {
         if (!rulesCard.style.display) {
@@ -1095,7 +1246,6 @@ function updateStaticUI() {
         }
     }
 
-    // Translate Footer Copyright & Links
     const footerCopy = document.getElementById('footer-copyright');
     const footerAbout = document.getElementById('footer-about-link');
     const footerTeachers = document.getElementById('footer-teachers-link');
@@ -1108,7 +1258,6 @@ function updateStaticUI() {
     if (footerPrivacy) footerPrivacy.textContent = isEs ? 'Política de privacidad' : 'Privacy Policy';
     if (footerAds) footerAds.textContent = isEs ? 'Configuración de anuncios' : 'Ad Settings';
 
-    // Translate SEO About Section (Bottom of Page)
     const about1 = document.getElementById('about-section-1');
     if (about1) {
         if (isEs) {
@@ -1182,7 +1331,6 @@ function updateStaticUI() {
         }
     }
 
-    // Translate About Modal Pop-up (about-section-2)
     const about2 = document.getElementById('about-section-2');
     if (about2) {
         if (isEs) {
@@ -1272,7 +1420,6 @@ function openAboutModal() {
 // 5. DECK & GAME LOOP HELPERS
 // ==========================================
 function hasValidAnswers(topic, letter, lang = currentLang) {
-    // If answers.json hasn't loaded yet, don't block deck generation
     if (!answersCache || !answersCache[lang] || !answersCache[lang][letter]) {
         return true;
     }
@@ -1292,7 +1439,6 @@ function generateDeck() {
         }
     }
 
-    // Use seeded PRNG if a Party/Stream Room code is active, otherwise true Math.random()
     const useSeed = Boolean(window.activeRoomCode && typeof roomSeedState !== 'undefined');
     let s = useSeed ? (Number(roomSeedState) || 1) >>> 0 : 0;
 
@@ -1304,7 +1450,6 @@ function generateDeck() {
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     }
 
-    // Fisher-Yates shuffle so deck[0] is completely fresh every game
     for (let i = deck.length - 1; i > 0; i--) {
         const j = Math.floor(nextRand() * (i + 1));
         [deck[i], deck[j]] = [deck[j], deck[i]];
@@ -1330,7 +1475,6 @@ function hashRoomCode(code) {
 }
 
 function nextSeededRandom() {
-    // Mulberry32 deterministic PRNG
     roomSeedState |= 0;
     roomSeedState = (roomSeedState + 0x6D2B79F5) | 0;
     let t = Math.imul(roomSeedState ^ (roomSeedState >>> 15), 1 | roomSeedState);
@@ -1343,7 +1487,6 @@ window.setRoomCode = function(code) {
     window.activeRoomCode = clean;
 
     if (clean.length > 0) {
-        // Set false FIRST so switchToClassicMode() sees the updated state
         window.isDailyMode = false;
         if (typeof switchToClassicMode === 'function') {
             switchToClassicMode();
@@ -1352,14 +1495,11 @@ window.setRoomCode = function(code) {
         if (yesterdayBtn) yesterdayBtn.style.display = 'none';
 
         roomSeedState = hashRoomCode(clean);
-        // Reset deck in identical order for all players
         comboDeck = generateDeck();
     } else {
-        // Empty code returns to standard unseeded Classic mode
         comboDeck = generateDeck();
     }
 
-    // Keep browser URL bar clean without polluting history with ?code=
     const url = new URL(window.location.origin + "/");
     window.history.replaceState({}, '', url);
 
@@ -1367,7 +1507,7 @@ window.setRoomCode = function(code) {
 };
 
 window.generateRandomRoomCode = function() {
-    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ"; // Omitted I and O to prevent confusion
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ";
     let result = "";
     for (let i = 0; i < 4; i++) {
         result += chars.charAt(Math.floor(Math.random() * chars.length));
@@ -1375,7 +1515,6 @@ window.generateRandomRoomCode = function() {
     return result;
 };
 
-// Auto-load room code if someone opens a shared link like shoutwords.tech/?code=WOLF
 window.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(window.location.search);
     const urlCode = params.get('code');
@@ -1412,19 +1551,16 @@ if (typeof window.isTransitioning === 'undefined') {
 }
 
 function playRound() {
-    // Unlock iOS audio synchronously on the exact user click/touch gesture
     unlockIOSAudio();
     startNewRound();
 }
 
 function startNewRound() {
-    // 1. Check if Daily Mode just finished its 10 rounds
     if (window.isDailyMode && typeof dailyCurrentIndex !== 'undefined' && dailyCurrentIndex >= 10) {
         if (typeof handleDailyCompletion === 'function') handleDailyCompletion();
         return;
     }
 
-    // 2. Guard clauses: block if already active or transitioning
     if (typeof isRoundActive !== 'undefined' && isRoundActive) return;
     if (window.isTransitioning) return;
     window.isTransitioning = true;
@@ -1435,7 +1571,6 @@ function startNewRound() {
 
     const activeLang = window.currentLang || (typeof currentLang !== 'undefined' ? currentLang : 'en');
 
-    // Clear any leftover per-round Shout input from the previous round
     const oldInputWrapper = document.getElementById('live-round-answer-input-wrapper');
     if (oldInputWrapper) oldInputWrapper.remove();
 
@@ -1445,21 +1580,22 @@ function startNewRound() {
         mainContainer.style.boxShadow = "";
     }
 
-    // 3. Disable and fade the PLAY button while the round is running
     const playBtn = document.getElementById('playBtn') || document.getElementById('start-btn');
     if (playBtn) {
         playBtn.disabled = true;
         playBtn.style.opacity = "0.5";
         playBtn.style.cursor = "not-allowed";
-        // Ghost the ANSWERS button during an active round
         setAnswersButtonState(false);
         closeAnswersModal();
     }
 
-    // 4. Reset timer display
+    const isClassroom = ((window.selectedCategoryDeck || "") === "school") ||
+        (typeof currentCategory !== 'undefined' && ['classroom', 'school'].includes(String(currentCategory).toLowerCase()));
+    const initialSec = isClassroom ? 20 : 15;
+
     const timerEl = document.getElementById('timerDisplay') || document.getElementById('timer');
     if (timerEl) {
-        timerEl.innerText = "15";
+        timerEl.innerText = String(initialSec);
         timerEl.style.color = "";
         timerEl.style.fontSize = "";
         timerEl.style.fontWeight = "";
@@ -1469,7 +1605,6 @@ function startNewRound() {
         timerEl.classList.remove('flash-red');
     }
 
-    // 5. Determine next prompt card (Daily vs Classic)
     let nextCard;
     if (window.isDailyMode) {
         if (typeof dailyDeckPrompts === 'undefined' || !Array.isArray(dailyDeckPrompts) || dailyDeckPrompts.length === 0) {
@@ -1480,7 +1615,6 @@ function startNewRound() {
         }
         if (typeof dailyCurrentIndex === 'undefined') dailyCurrentIndex = 0;
 
-        // Reset per-round scoring & Shouts at the very start of a fresh 10-round Daily run
         if (dailyCurrentIndex === 0) {
             window.dailyRoundScored = Array(10).fill(false);
             window.dailyRoundAnswers = {};
@@ -1505,7 +1639,6 @@ function startNewRound() {
     window.currentActiveTopic = nextCard.topic;
     window.currentActiveLetter = nextCard.letter;
 
-    // 6. Update round counter display for Daily Mode
     const counterEl = document.getElementById('roundCounter');
     if (counterEl) {
         if (window.isDailyMode) {
@@ -1519,7 +1652,6 @@ function startNewRound() {
         }
     }
 
-    // 7. Update UI displays for topic and letter
     const promptEl = document.getElementById('promptDisplay') || document.getElementById('topic-display') || document.getElementById('topic');
     const letterEl = document.getElementById('letterDisplay') || document.getElementById('letter-display') || document.getElementById('letter');
     const lang = (typeof activeLang !== 'undefined' && activeLang) ? activeLang : (window.currentLang || 'en');
@@ -1530,26 +1662,11 @@ function startNewRound() {
         promptEl.style.alignItems = 'center';
         promptEl.style.justifyContent = 'center';
 
-        if (lang === 'es' && typeof GAME_DATA !== 'undefined' && GAME_DATA['en'] && GAME_DATA['es']) {
-            const deckKey = window.selectedCategoryDeck || 'all';
-            const enPool = (deckKey !== 'all' && GAME_DATA['en'].categoryDecks && Array.isArray(GAME_DATA['en'].categoryDecks[deckKey]))
-                ? GAME_DATA['en'].categoryDecks[deckKey]
-                : (GAME_DATA['en'].topicsMaster || []);
-            const esPool = (deckKey !== 'all' && GAME_DATA['es'].categoryDecks && Array.isArray(GAME_DATA['es'].categoryDecks[deckKey]))
-                ? GAME_DATA['es'].categoryDecks[deckKey]
-                : (GAME_DATA['es'].topicsMaster || []);
+        const pair = resolveTopicPair(nextCard.topic);
+        const spanishTopic = nextCard.topicEs || pair.esTopic || nextCard.topic;
+        const englishTopic = nextCard.topicEn || pair.enTopic || nextCard.topic;
 
-            let idx = enPool.indexOf(nextCard.topic);
-            if (idx === -1) idx = esPool.indexOf(nextCard.topic);
-
-            const spanishTopic = (idx !== -1 && esPool[idx])
-                ? esPool[idx]
-                : (nextCard.topicEs || nextCard.topic);
-
-            const englishTopic = (idx !== -1 && enPool[idx])
-                ? enPool[idx]
-                : (nextCard.topicEn || nextCard.topic);
-
+        if (lang === 'es') {
             window.currentActiveTopic = spanishTopic;
 
             promptEl.innerHTML = `
@@ -1561,18 +1678,20 @@ function startNewRound() {
                 speakPrompt(spanishTopic, englishTopic, nextCard.letter);
             }
         } else {
-            window.currentActiveTopic = nextCard.topic;
+            window.currentActiveTopic = englishTopic;
 
-            promptEl.innerHTML = `<div style="font-size: 2.0rem; font-weight: bold; color: #ffd700; margin-bottom: 6px; text-align: center; width: 100%;">${nextCard.topic}</div>`;
+            promptEl.innerHTML = `<div style="font-size: 2.0rem; font-weight: bold; color: #ffd700; margin-bottom: 6px; text-align: center; width: 100%;">${englishTopic}</div>`;
 
             if (typeof speakPrompt === 'function') {
-                speakPrompt(nextCard.topic, '', nextCard.letter);
+                speakPrompt(englishTopic, '', nextCard.letter);
             }
         }
     }
-if (letterEl) {
+
+    if (letterEl) {
         letterEl.innerText = nextCard.letter;
     }
+
     if (typeof refreshAds === 'function') {
         refreshAds();
     }
@@ -1596,7 +1715,6 @@ function unlockIOSAudio() {
         });
     }
 
-    // Wake up SpeechSynthesis cleanly only on iOS Safari where gesture unlock is required
     const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (isIOS && 'speechSynthesis' in window) {
         try {
@@ -1691,7 +1809,9 @@ async function handleAnswersClick() {
     if (!letter || !topic) return;
 
     const data = await loadAnswersData();
-    const list = data?.[lang]?.[letter]?.[topic];
+    const pair = resolveTopicPair(topic);
+    const list = data?.[lang]?.[letter]?.[topic]
+        || (lang === 'es' ? data?.es?.[letter]?.[pair.esTopic] : data?.en?.[letter]?.[pair.enTopic]);
     const topFive = Array.isArray(list) ? list.slice(0, 5) : [];
 
     openAnswersModal(topFive, letter, topic, lang);
@@ -1715,7 +1835,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Warm answersCache on page load for deck filtering
     loadAnswersData();
 });
 
@@ -1736,7 +1855,6 @@ function pickShoutPromptVoice(langPrefix) {
             || null;
     }
 
-    // English: prefer brighter, livelier voices before flat/dull local defaults
     const preferredEn = [
         'Google US English',
         'Microsoft Aria',
@@ -1773,7 +1891,6 @@ function speakPrompt(primaryTopic, secondaryTopic, letter) {
         const langCode = isEs ? 'es-MX' : 'en-US';
         const langPrefix = isEs ? 'es' : 'en';
 
-        // Tighter punctuation so desktop TTS doesn't add long ~0.3s pauses before the letter
         const fullAnnouncement = isEs
             ? `${primaryTopic}${sec}, letra ${letter}! ¡Grita ya!`
             : `${primaryTopic}${sec}, starting with ${letter}! Shout it out!`;
@@ -1787,15 +1904,12 @@ function speakPrompt(primaryTopic, secondaryTopic, letter) {
         const isChromeDesktop = isDesktopBrowser && /Chrome\//i.test(ua) && !isEdge;
 
         if (isAndroid) {
-            // Keep Android close to its already peppy default delivery
             utterance.rate = isEs ? 0.95 : 0.92;
             utterance.pitch = isEs ? 1.02 : 1.04;
         } else if (isChromeDesktop) {
-            // Slow Chrome down to match Edge/Firefox pacing
             utterance.rate = isEs ? 0.98 : 1.0;
             utterance.pitch = isEs ? 1.05 : 1.08;
         } else if (isDesktopBrowser) {
-            // Keep Firefox and Edge exactly as they sound now
             utterance.rate = isEs ? 1.12 : 1.18;
             utterance.pitch = isEs ? 1.05 : 1.12;
         } else {
@@ -1828,7 +1942,6 @@ function speakPrompt(primaryTopic, secondaryTopic, letter) {
             const speechDurationMs = Math.max(isDesktopBrowser ? 3600 : 4600, fullAnnouncement.length * msPerChar + 2000);
             const coldStartGraceMs = isFirstSpeech ? 2800 : 800;
 
-            // Start the full speech-duration failsafe once audio actually begins speaking
             utterance.onstart = () => {
                 if (gameStarted) return;
                 if (failsafeTimer) clearTimeout(failsafeTimer);
@@ -1841,12 +1954,10 @@ function speakPrompt(primaryTopic, secondaryTopic, letter) {
             };
 
             utterance.onend = () => {
-                // Brief 180ms tail buffer so the final syllable ("...out!") never clips at hardware output
                 setTimeout(triggerStartOnce, 180);
             };
             utterance.onerror = () => triggerStartOnce();
 
-            // Initial watchdog in case speechSynthesis never fires onstart
             failsafeTimer = setTimeout(() => {
                 if (!gameStarted) {
                     window.speechSynthesis.cancel();
@@ -1870,12 +1981,13 @@ function speakPrompt(primaryTopic, secondaryTopic, letter) {
             };
             window.speechSynthesis.addEventListener('voiceschanged', onVoicesReady);
             setTimeout(() => {
-              window.speechSynthesis.removeEventListener('voiceschanged', onVoicesReady);
-            assignVoiceAndSpeak();
-        }, 400);
+                window.speechSynthesis.removeEventListener('voiceschanged', onVoicesReady);
+                assignVoiceAndSpeak();
+            }, 400);
+        }
     }
 }
-}
+
 function playStingCount(times = 1, spacingMs = 330) {
     const count = Math.max(1, times);
     if (typeof gameAudio === 'undefined' || !gameAudio || typeof gameAudio.playSting !== 'function') {
@@ -1911,7 +2023,7 @@ function triggerGameStart() {
 }
 
 // ==========================================
-// 7a. TIMESTAMP-ACCURATE 15-SECOND TIMER (iOS-Proof)
+// 7a. TIMESTAMP-ACCURATE TIMER (iOS-Proof)
 // ==========================================
 
 window.redFlashTimers = window.redFlashTimers || [];
@@ -1927,7 +2039,8 @@ function startTimer() {
         window.redFlashTimers = [];
     }
 
-    const isClassroom = (typeof currentCategory !== 'undefined' && String(currentCategory).toLowerCase() === 'classroom');
+    const isClassroom = ((window.selectedCategoryDeck || "") === "school") ||
+        (typeof currentCategory !== 'undefined' && ['classroom', 'school'].includes(String(currentCategory).toLowerCase()));
     const durationSec = isClassroom ? 20 : 15;
     const endTimeMs = Date.now() + durationSec * 1000;
     const timerEl = document.getElementById('timerDisplay') || document.getElementById('timer');
@@ -2053,7 +2166,7 @@ function startTimer() {
                 }
             }, 1500));
 
-           if (typeof gameAudio !== 'undefined' && gameAudio) {
+            if (typeof gameAudio !== 'undefined' && gameAudio) {
                 gameAudio.stopAll();
             }
             playStingCount(3, 330);
@@ -2506,19 +2619,17 @@ function computeRarestShout(prompts, answersArr, scoredArr, answersData, lang) {
         const dictList = answersData?.[lang]?.[promptObj.letter]?.[topicKey];
         const lowerCore = corePhrase.toLowerCase();
 
-        // Base rarity score from word length & multi-word specificity
         let rarityScore = Math.min(20, corePhrase.length) * 2;
         if (corePhrase.includes(' ')) rarityScore += 6;
         if (Array.isArray(scoredArr) && scoredArr[i]) rarityScore += 5;
 
-        // Cross-check against answers.json: top 3 defaults are "common", deeper/unlisted valid shouts score higher
         if (Array.isArray(dictList) && dictList.length > 0) {
             const matchIdx = dictList.findIndex(item => stripArticle(item).toLowerCase() === lowerCore);
             if (matchIdx === 0) rarityScore -= 12;
             else if (matchIdx === 1) rarityScore -= 8;
             else if (matchIdx === 2) rarityScore -= 4;
             else if (matchIdx >= 3) rarityScore += 10 + Math.min(8, matchIdx);
-            else rarityScore += 14; // Creative valid shout outside the standard 5-item list
+            else rarityScore += 14;
         } else {
             rarityScore += 8;
         }
@@ -2544,7 +2655,6 @@ async function showDailyResults(totalScore, streak, resultsArray) {
         (typeof currentLang !== 'undefined' ? currentLang : 'en');
     const isEs = activeLang === 'es';
 
-    // Load cached answers.json so rarity scoring can compare against common answers
     const answersData = (typeof loadAnswersData === 'function') ? await loadAnswersData() : null;
 
     const totalAnswers = Math.max(0, parseInt(totalScore, 10) || 0);
@@ -2650,7 +2760,6 @@ async function showDailyResults(totalScore, streak, resultsArray) {
         challengeBtn.textContent = isEs ? '⚔️ Retar a un amigo' : '⚔️ Challenge a Friend';
     }
 
-    // Rarest Shout Pill Badge (renders cleanly right below the emoji grid)
     let rarestBadgeEl = document.getElementById('rarest-shout-badge');
     if (!rarestBadgeEl && modalCard && emojiEl) {
         rarestBadgeEl = document.createElement('div');
