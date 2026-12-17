@@ -1891,7 +1891,8 @@ function startTimer() {
         window.redFlashTimers = [];
     }
 
-    const durationSec = 15;
+    const isClassroom = (typeof currentCategory !== 'undefined' && String(currentCategory).toLowerCase() === 'classroom');
+    const durationSec = isClassroom ? 20 : 15;
     const endTimeMs = Date.now() + durationSec * 1000;
     const timerEl = document.getElementById('timerDisplay') || document.getElementById('timer');
     const mainContainer = document.querySelector('.game-card') || document.querySelector('.prompt-box') || document.querySelector('main') || document.querySelector('.container');
