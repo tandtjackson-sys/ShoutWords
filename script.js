@@ -1747,11 +1747,19 @@ function speakPrompt(primaryTopic, secondaryTopic, letter) {
         utterance.lang = langCode;
         utterance.volume = 1.0;
 
+        const isEdge = /Edg\//i.test(ua);
+        const isChromeDesktop = isDesktopBrowser && /Chrome\//i.test(ua) && !isEdge;
+
         if (isAndroid) {
             // Keep Android close to its already peppy default delivery
             utterance.rate = isEs ? 0.95 : 0.92;
             utterance.pitch = isEs ? 1.02 : 1.04;
+        } else if (isChromeDesktop) {
+            // Slow Chrome down to match Edge/Firefox pacing
+            utterance.rate = isEs ? 0.98 : 1.0;
+            utterance.pitch = isEs ? 1.05 : 1.08;
         } else if (isDesktopBrowser) {
+            // Keep Firefox and Edge exactly as they sound now
             utterance.rate = isEs ? 1.12 : 1.18;
             utterance.pitch = isEs ? 1.05 : 1.12;
         } else {
