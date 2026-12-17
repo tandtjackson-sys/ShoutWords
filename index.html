@@ -399,7 +399,7 @@
             --btn-red: #c62828;
         }
 
-* {
+        * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -1233,7 +1233,7 @@ footer {
               "name": "How many players can play?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "ShoutWords! works great for 1 or 2 players all the way up to large groups split into Team 1 and Team 2. The more players, the more nutty answers you'll hear, and the more hilarious it gets!"
+                "text": "ShoutWords! works great solo or in pairs all the way up to large groups split into teams or playing via a Party / Stream Room Code. Bigger groups bring faster shouts and even funnier answers."
               }
             },
             {
@@ -1241,7 +1241,7 @@ footer {
               "name": "Can I play on my phone?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Absolutely! The game is optimized for all screen sizes and mobile browsers."
+                "text": "Yes! The game is designed for mobile and desktop browsers and can even be installed to your home screen for quick access."
               }
             },
             {
@@ -1249,7 +1249,7 @@ footer {
               "name": "Are the rules strict?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Absolutely not! The game was created for everyone's maximum enjoyment! Just make sure everyone agrees to any changed rules before beginning to play."
+                "text": "Not at all! The game is built for maximum fun—just agree on any house rules with your group before starting a round."
               }
             }
           ]
@@ -1406,7 +1406,58 @@ footer {
             <script>
             window.selectedCategoryDeck = window.selectedCategoryDeck || 'all';
 
+            const CATEGORY_DECK_LABELS = {
+                en: {
+                    panelTitle: 'Choose a Category Deck (Classic Mode):',
+                    headerDefault: '🎯 Categories',
+                    decks: {
+                        all: '✨ All Categories',
+                        kids: '🧸 Kids & Family',
+                        christian: '✝️ Christian / Bible',
+                        school: '🎓 School & Trivia'
+                    }
+                },
+                es: {
+                    panelTitle: 'Elige un mazo de categorías (Modo Clásico):',
+                    headerDefault: '🎯 Categorías',
+                    decks: {
+                        all: '✨ Todas las categorías',
+                        kids: '🧸 Niños y Familia',
+                        christian: '✝️ Cristiano / Biblia',
+                        school: '🎓 Escuela y Trivia'
+                    }
+                }
+            };
+
+            function syncCategoryDrawerLanguage(lang) {
+                const cleanLang = (lang === 'es') ? 'es' : 'en';
+                const pack = CATEGORY_DECK_LABELS[cleanLang];
+                const deckKey = window.selectedCategoryDeck || 'all';
+
+                const panelTitleEl = document.getElementById('categoryPanelTitle');
+                if (panelTitleEl) {
+                    panelTitleEl.textContent = pack.panelTitle;
+                }
+
+                document.querySelectorAll('.category-deck-btn').forEach(btn => {
+                    const key = btn.getAttribute('data-deck');
+                    if (key && pack.decks[key]) {
+                        btn.textContent = pack.decks[key];
+                    }
+                });
+
+                const btnText = document.getElementById('categoriesText');
+                if (btnText) {
+                    btnText.innerText = (deckKey !== 'all' && pack.decks[deckKey])
+                        ? pack.decks[deckKey]
+                        : pack.headerDefault;
+                }
+            }
+
+            window.syncCategoryDrawerLanguage = syncCategoryDrawerLanguage;
+
             function toggleCategoryPanel() {
+                syncCategoryDrawerLanguage(window.currentLang || 'en');
                 const panel = document.getElementById('categoryPanel');
                 if (panel) {
                     panel.style.display = (panel.style.display === 'none') ? 'block' : 'none';
@@ -1423,24 +1474,7 @@ footer {
                     btn.style.color = isSelected ? '#ffffff' : '';
                 });
 
-                const labelMapEn = {
-                    all: '🎯 Categories',
-                    kids: '🧸 Kids & Family',
-                    christian: '✝️ Christian / Bible',
-                    school: '🎓 School & Trivia'
-                };
-                const labelMapEs = {
-                    all: '🎯 Categorías',
-                    kids: '🧸 Niños y Familia',
-                    christian: '✝️ Cristiano / Biblia',
-                    school: '🎓 Escuela y Trivia'
-                };
-
-                const isEs = (window.currentLang === 'es');
-                const btnText = document.getElementById('categoriesText');
-                if (btnText) {
-                    btnText.innerText = (isEs ? labelMapEs : labelMapEn)[deckKey] || (isEs ? '🎯 Categorías' : '🎯 Categories');
-                }
+                syncCategoryDrawerLanguage(window.currentLang || 'en');
 
                 if (typeof window.resetClassicDeckForCategory === 'function') {
                     window.resetClassicDeckForCategory(deckKey);
@@ -1449,6 +1483,14 @@ footer {
                 const panel = document.getElementById('categoryPanel');
                 if (panel) panel.style.display = 'none';
             }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                syncCategoryDrawerLanguage(window.currentLang || 'en');
+            });
+
+            document.addEventListener('click', () => {
+                syncCategoryDrawerLanguage(window.currentLang || 'en');
+            });
 
             function toggleRoomPanel() {
                 const panel = document.getElementById('roomPanel');
@@ -1682,6 +1724,6 @@ footer {
 </div>
 
     <!-- MAIN SCRIPT TAG -->
-    <script src="script.js?v=10.53"></script>
+    <script src="script.js?v=10.54"></script>
 </body>
 </html>
