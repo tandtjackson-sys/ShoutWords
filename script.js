@@ -74,16 +74,16 @@ function pickBestAnnouncerVoice(lang = 'en') {
         return voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es')) || null;
     }
 
-    // English: prefer livelier, more natural voices over flat defaults
+    // English: prefer brighter, livelier voices before duller male voices on desktop
     const preferredEn = [
         'Google US English',
-        'Samantha',
-        'Aaron',
-        'Nicky',
-        'Evan',
         'Microsoft Aria',
-        'Microsoft Guy',
-        'Microsoft Zira'
+        'Samantha',
+        'Nicky',
+        'Microsoft Zira',
+        'Aaron',
+        'Evan',
+        'Microsoft Guy'
     ];
     for (const name of preferredEn) {
         const match = voices.find(v => v.lang && v.lang.startsWith('en') && v.name.includes(name));
@@ -105,22 +105,37 @@ function speakGameText(text) {
 
     const lang = window.currentLang || (typeof currentLang !== 'undefined' ? currentLang : 'en');
     const isEs = (lang === 'es');
+    const isAndroid = /Android/i.test(navigator.userAgent || '');
 
-    const utterance = new SpeechSynthesisUtterance(text);
+    // 2. Trim heavy pause punctuation (, ... / ..) so desktop TTS doesn't drag between phrases
+    const smoothText = String(text || '')
+        .replace(/\.{2,}/g, '!')
+        .replace(/,\s*starting with\s*,?/gi, ' starting with ')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
 
-    // 2. Dynamically set language, voice, and peppy game-show pacing
+    const utterance = new SpeechSynthesisUtterance(smoothText);
+
+    // 3. Dynamically set language, voice, and pacing
     utterance.lang = isEs ? 'es-MX' : 'en-US';
-    utterance.rate = isEs ? 1.12 : 1.16;  // Upbeat, brisk game-show energy
-    utterance.pitch = isEs ? 1.05 : 1.12;
+
+    if (isAndroid) {
+        // Keep Android close to its already peppy default delivery
+        utterance.rate = isEs ? 1.08 : 1.08;
+        utterance.pitch = isEs ? 1.02 : 1.04;
+    } else {
+        // Slightly brisker rate on desktop to tighten pauses without sounding rushed
+        utterance.rate = isEs ? 1.12 : 1.18;
+        utterance.pitch = isEs ? 1.05 : 1.10;
+    }
     utterance.volume = 1.0;
 
     const voice = pickBestAnnouncerVoice(lang);
     if (voice) utterance.voice = voice;
 
-    // 3. CRITICAL iOS FIX: Hold a global reference to prevent garbage collection
+    // 4. CRITICAL iOS FIX: Hold a global reference to prevent garbage collection
     window.activeUtterance = utterance;
 
-    // Optional event listeners for debugging on mobile
     utterance.onend = () => {
         window.activeUtterance = null;
     };
@@ -130,7 +145,7 @@ function speakGameText(text) {
         window.activeUtterance = null;
     };
 
-    // 4. Fire speech
+    // 5. Fire speech
     window.speechSynthesis.speak(utterance);
 }
 
