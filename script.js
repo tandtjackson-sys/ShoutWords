@@ -442,12 +442,23 @@ function buildShuffledComboDeck(lang = currentLang) {
 
     for (const letter of data.lettersMaster) {
         for (const topic of topics) {
-            deck.push(`${letter}|${topic}`);
+            deck.push({ letter, topic });
         }
     }
 
+    const useSeed = Boolean(window.activeRoomCode && typeof roomSeedState !== 'undefined');
+    let s = useSeed ? (Number(roomSeedState) || 1) >>> 0 : 0;
+
+    function nextRand() {
+        if (!useSeed) return Math.random();
+        s = (s + 0x6D2B79F5) >>> 0;
+        let t = Math.imul(s ^ (s >>> 15), 1 | s);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+
     for (let i = deck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = Math.floor(nextRand() * (i + 1));
         [deck[i], deck[j]] = [deck[j], deck[i]];
     }
 
@@ -455,7 +466,8 @@ function buildShuffledComboDeck(lang = currentLang) {
 }
 
 function drawNextCombo(lang = currentLang) {
-    const key = getComboStorageKey(lang);
+    const resolvedLang = lang || window.currentLang || currentLang || "en";
+    const key = getComboStorageKey(resolvedLang);
 
     if (!Array.isArray(comboDeck) || comboDeck.length === 0) {
         try {
@@ -469,10 +481,24 @@ function drawNextCombo(lang = currentLang) {
     }
 
     if (comboDeck.length === 0) {
-        comboDeck = buildShuffledComboDeck(lang);
+        comboDeck = buildShuffledComboDeck(resolvedLang);
     }
 
-    const nextPair = comboDeck.pop();
+    let nextItem = comboDeck.pop();
+
+    if (typeof nextItem === "string") {
+        const parts = nextItem.split("|");
+        nextItem = { letter: parts[0] || "A", topic: parts.slice(1).join("|") || "Ready" };
+    }
+
+    if (!nextItem || !nextItem.letter || !nextItem.topic) {
+        nextItem = resolvedLang === "es"
+            ? { letter: "A", topic: "¡Cualquier animal!" }
+            : { letter: "A", topic: "Any animal!" };
+    }
+
+    window.currentActiveLetter = nextItem.letter;
+    window.currentActiveTopic = nextItem.topic;
 
     try {
         localStorage.setItem(key, JSON.stringify(comboDeck));
@@ -480,8 +506,7 @@ function drawNextCombo(lang = currentLang) {
         // Ignore storage errors
     }
 
-    const [letter, topic] = nextPair.split("|");
-    return { letter, topic, remaining: comboDeck.length };
+    return { letter: nextItem.letter, topic: nextItem.topic, remaining: comboDeck.length };
 }
 
 function syncLanguageDeck(lang) {
@@ -493,24 +518,12 @@ function syncLanguageDeck(lang) {
     window.topicsMaster = topicsMaster;
     lettersMaster = (GAME_DATA[resolvedLang] && GAME_DATA[resolvedLang].lettersMaster) || GAME_DATA.en.lettersMaster;
 
-    comboDeck = [];
+    comboDeck = buildShuffledComboDeck(resolvedLang);
     const storageKey = getComboStorageKey(resolvedLang);
 
     try {
-        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
-        if (Array.isArray(saved) && saved.length > 0) {
-            comboDeck = saved;
-        }
-    } catch (_) {
-        comboDeck = [];
-    }
-
-    if (comboDeck.length === 0) {
-        comboDeck = buildShuffledComboDeck(resolvedLang);
-        try {
-            localStorage.setItem(storageKey, JSON.stringify(comboDeck));
-        } catch (_) {}
-    }
+        localStorage.setItem(storageKey, JSON.stringify(comboDeck));
+    } catch (_) {}
 
     if ((typeof isRoundActive === 'undefined' || !isRoundActive) && typeof renderCurrentLanguagePrompt === 'function') {
         renderCurrentLanguagePrompt();
@@ -1187,7 +1200,7 @@ function updateStaticUI() {
                     ¡GritaPalabras! está diseñado para ser mucho más que solo entretenimiento; es un ejercicio cognitivo ligero y rápido para jugadores de todas las edades. 
                 </p>
                 <p style="margin-bottom: 14px; line-height: 1.6;">
-                    <strong>Para niños y jóvenes estudiantes:</strong> Los juegos rápidos de categorización juegan un papel vital en el desarrollo cerebral infantil. Amplían activamente el vocabulario, mejoran la retención de la ortografía y aumentan la velocidad de procesamiento cognitivo. Al obligar al cerebro a buscar en la memoria semántica bajo presión de tiempo, los jóvenes construyen vías neuronales más fuertes para la fluidez verbal, la memoria de trabajo y el pensamiento lateral.
+                    <strong>Para niños y jóvenes estudiantes:</strong> Los juegos rápidos de categorización juegan un papel vital en el desarrollo cerebral infantil. Amplían activamente el vocabulario, mejoran la retención de la ortención y aumentan la velocidad de procesamiento cognitivo. Al obligar al cerebro a buscar en la memoria semántica bajo presión de tiempo, los jóvenes construyen vías neuronales más fuertes para la fluidez verbal, la memoria de trabajo y el pensamiento lateral.
                 </p>
                 <p style="margin-bottom: 14px; line-height: 1.6;">
                     <strong>Para adultos mayores y personas de la tercera edad:</strong> Mantener la mente aguda requiere agilidad mental y desafíos lingüísticos regulares. Los juegos de asociación de palabras estimulan la función ejecutiva y fomentan la recuperación léxica, ayudando a los jugadores mayores a mantener la agudeza verbal, la flexibilidad de la memoria y la rapidez mental en un ambiente divertido y sin estrés.
@@ -1380,27 +1393,6 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-function drawNextCombo() {
-    if (comboDeck.length === 0) {
-        comboDeck = generateDeck();
-    }
-    if (comboDeck.length === 0) {
-        window.currentActiveLetter = "A";
-        window.currentActiveTopic = "Ready";
-        return { topic: "Ready", letter: "A" };
-    }
-
-    // generateDeck() already shuffled deterministically for Room Codes (and randomly for Classic)
-    const chosenCombo = comboDeck.pop();
-
-    if (chosenCombo) {
-        window.currentActiveLetter = chosenCombo.letter;
-        window.currentActiveTopic = chosenCombo.topic;
-    }
-
-    return chosenCombo;
-}
-
 function stopEverything() {
     if (countdownInterval !== null) {
         clearInterval(countdownInterval);
@@ -1582,6 +1574,13 @@ function startNewRound() {
     if (letterEl) {
         letterEl.innerText = nextCard.letter;
     }
+
+    if (typeof refreshAds === 'function') {
+        refreshAds();
+    }
+
+    isRoundActive = true;
+}
 
     if (typeof refreshAds === 'function') {
         refreshAds();
