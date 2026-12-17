@@ -1570,10 +1570,10 @@ function startNewRound() {
             }
         }
     }
-
-    if (letterEl) {
+if (letterEl) {
         letterEl.innerText = nextCard.letter;
-    }if (typeof refreshAds === 'function') {
+    }
+    if (typeof refreshAds === 'function') {
         refreshAds();
     }
 
@@ -1584,7 +1584,6 @@ function unlockIOSAudio() {
     if (typeof gameAudio !== 'undefined' && typeof gameAudio.unlock === 'function') {
         gameAudio.unlock();
     }
-}
 
     if (typeof iosUnlocked !== 'undefined' && iosUnlocked) return;
 
@@ -1596,6 +1595,7 @@ function unlockIOSAudio() {
             }).catch(() => {});
         });
     }
+}
 
     // Wake up SpeechSynthesis cleanly only on iOS Safari where gesture unlock is required
     const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
