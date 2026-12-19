@@ -11,6 +11,7 @@ const translations = {
         team2Label: "Player / Team 2",
         resetBtn: "Reset Scores",
         footerCopyright: "© 2026 ShoutWords! All rights reserved.",
+        footerGuides: "Guides",
         footerAbout: "About",
         footerTeachers: "For Teachers",
         footerPrivacy: "Privacy Policy",
@@ -34,6 +35,7 @@ const translations = {
         team2Label: "Jugador / Equipo 2",
         resetBtn: "Reiniciar marcador",
         footerCopyright: "© 2026 ¡GritaPalabras! Todos los derechos reservados.",
+        footerGuides: "Guías",
         footerAbout: "Acerca de",
         footerTeachers: "Para docentes",
         footerPrivacy: "Política de privacidad",
@@ -1190,6 +1192,7 @@ function updateLanguage(lang) {
     setText('team2Label', t.team2Label);
     setText('resetBtn', t.resetBtn);
     setText('footer-copyright', t.footerCopyright);
+    setText('footer-guides-link', t.footerGuides);
     setText('footer-about-link', t.footerAbout);
     setText('footer-teachers-link', t.footerTeachers);
     setText('footer-privacy-link', t.footerPrivacy);
