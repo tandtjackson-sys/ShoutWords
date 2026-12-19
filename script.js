@@ -1430,14 +1430,20 @@ function hasValidAnswers(topic, letter, lang = currentLang) {
 function generateDeck() {
     const tList = getActiveTopics(currentLang);
     const lList = GAME_DATA[currentLang].lettersMaster;
-    const deck = [];
+    const allDeck = [];
+    const validDeck = [];
+
     for (let t of tList) {
         for (let l of lList) {
+            const combo = { topic: t, letter: l };
+            allDeck.push(combo);
             if (hasValidAnswers(t, l, currentLang)) {
-                deck.push({ topic: t, letter: l });
+                validDeck.push(combo);
             }
         }
     }
+
+    const deck = validDeck.length > 0 ? validDeck : allDeck;
 
     const useSeed = Boolean(window.activeRoomCode && typeof roomSeedState !== 'undefined');
     let s = useSeed ? (Number(roomSeedState) || 1) >>> 0 : 0;
@@ -1800,6 +1806,16 @@ function openAnswersModal(answers, letter, topic, lang) {
     modal.style.display = 'flex';
 }
 
+function getAnswersForCombo(data, lang, letter, topic) {
+    if (!data || !lang || !letter || !topic) return [];
+    const pair = typeof resolveTopicPair === 'function' ? resolveTopicPair(topic) : null;
+    const list =
+        data?.[lang]?.[letter]?.[topic] ||
+        (lang === 'es' ? data?.es?.[letter]?.[pair?.esTopic] : data?.en?.[letter]?.[pair?.enTopic]);
+
+    return Array.isArray(list) ? list : [];
+}
+
 async function handleAnswersClick() {
     if (typeof isRoundActive !== 'undefined' && isRoundActive) return;
 
@@ -1809,10 +1825,8 @@ async function handleAnswersClick() {
     if (!letter || !topic) return;
 
     const data = await loadAnswersData();
-    const pair = resolveTopicPair(topic);
-    const list = data?.[lang]?.[letter]?.[topic]
-        || (lang === 'es' ? data?.es?.[letter]?.[pair.esTopic] : data?.en?.[letter]?.[pair.enTopic]);
-    const topFive = Array.isArray(list) ? list.slice(0, 5) : [];
+    const list = getAnswersForCombo(data, lang, letter, topic);
+    const topFive = list.slice(0, 5);
 
     openAnswersModal(topFive, letter, topic, lang);
 }
