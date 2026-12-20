@@ -1193,6 +1193,10 @@ function updateLanguage(lang) {
     setText('resetBtn', t.resetBtn);
     setText('footer-copyright', t.footerCopyright);
     setText('footer-guides-link', t.footerGuides);
+    const guidesLink = document.getElementById('footer-guides-link');
+    if (guidesLink) {
+        guidesLink.setAttribute('href', cleanLang === 'es' ? '/es/blog/' : '/blog/');
+    }
     setText('footer-about-link', t.footerAbout);
     setText('footer-teachers-link', t.footerTeachers);
     setText('footer-privacy-link', t.footerPrivacy);
