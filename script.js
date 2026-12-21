@@ -1546,7 +1546,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 function stopEverything() {
-    if (countdownInterval !== null) {
+    if (typeof countdownInterval !== 'undefined' && countdownInterval !== null) {
         clearInterval(countdownInterval);
         countdownInterval = null;
     }
@@ -1562,6 +1562,41 @@ function stopEverything() {
 if (typeof window.isTransitioning === 'undefined') {
     window.isTransitioning = false;
 }
+
+function isSchoolDeckSelected() {
+    return ((window.selectedCategoryDeck || "") === "school") ||
+        (typeof currentCategory !== 'undefined' && ['classroom', 'school'].includes(String(currentCategory).toLowerCase()));
+}
+
+function syncIdleTimerDisplay() {
+    if (typeof isRoundActive !== 'undefined' && isRoundActive) return;
+    const timerEl = document.getElementById('timerDisplay') || document.getElementById('timer');
+    if (!timerEl) return;
+    timerEl.innerText = isSchoolDeckSelected() ? "20" : "15";
+    timerEl.style.color = "";
+    timerEl.style.textShadow = "";
+    timerEl.style.transform = "";
+    timerEl.classList.remove('flash-red');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const categorySelect =
+        document.getElementById('categorySelect') ||
+        document.getElementById('categoryFilter') ||
+        document.getElementById('deckSelect');
+
+    if (categorySelect) {
+        categorySelect.addEventListener('change', () => {
+            setTimeout(syncIdleTimerDisplay, 0);
+        });
+    }
+
+    document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-category], [data-deck], .category-btn, .deck-btn');
+        if (!target) return;
+        setTimeout(syncIdleTimerDisplay, 0);
+    });
+});
 
 function playRound() {
     unlockIOSAudio();
@@ -1602,8 +1637,7 @@ function startNewRound() {
         closeAnswersModal();
     }
 
-    const isClassroom = ((window.selectedCategoryDeck || "") === "school") ||
-        (typeof currentCategory !== 'undefined' && ['classroom', 'school'].includes(String(currentCategory).toLowerCase()));
+    const isClassroom = isSchoolDeckSelected();
     const initialSec = isClassroom ? 20 : 15;
 
     const timerEl = document.getElementById('timerDisplay') || document.getElementById('timer');
@@ -2060,8 +2094,7 @@ function startTimer() {
         window.redFlashTimers = [];
     }
 
-    const isClassroom = ((window.selectedCategoryDeck || "") === "school") ||
-        (typeof currentCategory !== 'undefined' && ['classroom', 'school'].includes(String(currentCategory).toLowerCase()));
+    const isClassroom = isSchoolDeckSelected();
     const durationSec = isClassroom ? 20 : 15;
     const endTimeMs = Date.now() + durationSec * 1000;
     const timerEl = document.getElementById('timerDisplay') || document.getElementById('timer');
@@ -2354,6 +2387,7 @@ function setGameMode(mode) {
         window.isDailyMode = false;
 
         restoreClassicScoreboxes();
+        syncIdleTimerDisplay();
 
         const randomBtn = document.getElementById('randomModeBtn');
         const dailyBtn = document.getElementById('dailyModeBtn');
@@ -3022,12 +3056,8 @@ async function showDailyResults(totalScore, streak, resultsArray) {
         }
         const letterEl = document.getElementById('letterDisplay') || document.getElementById('letter');
         if (letterEl) letterEl.innerText = '-';
-        const timerEl = document.getElementById('timerDisplay') || document.getElementById('timer');
-        if (timerEl) {
-            timerEl.innerText = '15';
-            timerEl.style.color = '';
-            timerEl.style.textShadow = '';
-        }
+        syncIdleTimerDisplay();
+    };
         const mainContainer = document.querySelector('.game-card');
         if (mainContainer) {
             mainContainer.style.borderColor = '';
