@@ -3038,7 +3038,7 @@ async function showDailyResults(totalScore, streak, resultsArray) {
 
     modal.style.display = 'flex';
 
-    const closeDailyModalAndResetToClassic = () => {
+   const closeDailyModalAndResetToClassic = () => {
         if (window.blurtCountdownInterval) clearInterval(window.blurtCountdownInterval);
         modal.style.display = 'none';
         if (typeof resetGameState === 'function') resetGameState();
@@ -3057,7 +3057,6 @@ async function showDailyResults(totalScore, streak, resultsArray) {
         const letterEl = document.getElementById('letterDisplay') || document.getElementById('letter');
         if (letterEl) letterEl.innerText = '-';
         syncIdleTimerDisplay();
-    };
         const mainContainer = document.querySelector('.game-card');
         if (mainContainer) {
             mainContainer.style.borderColor = '';
