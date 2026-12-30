@@ -602,22 +602,50 @@ function getComboStorageKey(lang = currentLang) {
     return `wb_combo_deck_${lang}_${deckKey}_v2`;
 }
 
+function getAnswersRoot() {
+    const candidates = [
+        typeof answersData !== 'undefined' ? answersData : null,
+        window.answersData,
+        window.ANSWERS_DATA,
+        window.answersJson
+    ];
+    for (const c of candidates) {
+        if (c && typeof c === 'object' && (c.en || c.es)) return c;
+    }
+    return null;
+}
+
+function isEmptyAnswerCombo(answersRoot, lang, letter, topic) {
+    const byLetter = answersRoot?.[lang];
+    if (!byLetter || typeof byLetter !== 'object') return false;
+
+    const bucket = byLetter[letter];
+    if (!bucket || typeof bucket !== 'object') return false;
+
+    // Exact match first, then trimmed/case-insensitive fallback for punctuation/spacing differences
+    if (Object.prototype.hasOwnProperty.call(bucket, topic)) {
+        return Array.isArray(bucket[topic]) && bucket[topic].length === 0;
+    }
+
+    const normTarget = String(topic).replace(/\s+/g, ' ').trim().toLowerCase();
+    for (const [k, v] of Object.entries(bucket)) {
+        if (String(k).replace(/\s+/g, ' ').trim().toLowerCase() === normTarget) {
+            return Array.isArray(v) && v.length === 0;
+        }
+    }
+    return false;
+}
+
 function buildShuffledComboDeck(lang = currentLang) {
     const data = GAME_DATA[lang] || GAME_DATA.en;
     const topics = getActiveTopics(lang);
     const deck = [];
-    const answersRoot = (typeof answersData !== 'undefined' && answersData)
-        || window.answersData
-        || null;
-    const byLetter = answersRoot?.[lang] || null;
+    const answersRoot = getAnswersRoot();
 
     for (const letter of data.lettersMaster) {
         for (const topic of topics) {
-            if (byLetter) {
-                const list = byLetter[letter]?.[topic];
-                if (Array.isArray(list) && list.length === 0) {
-                    continue;
-                }
+            if (answersRoot && isEmptyAnswerCombo(answersRoot, lang, letter, topic)) {
+                continue;
             }
             deck.push({ letter, topic });
         }
