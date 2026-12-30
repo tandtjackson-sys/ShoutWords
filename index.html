@@ -1158,6 +1158,31 @@
     </div>
 
     <!-- MAIN SCRIPT TAG -->
-    <script src="script.js?v=10.73"></script>
+    <script src="script.js?v=10.74"></script>
+    <script>
+(function () {
+    const stage = document.querySelector('.shout-stage');
+    const timerEl = document.getElementById('timerDisplay');
+    if (!stage || !timerEl) return;
+
+    function syncStageGlow() {
+        const val = parseInt(timerEl.textContent, 10);
+        if (isNaN(val) || val > 7) {
+            stage.dataset.timerState = 'idle';
+        } else if (val > 3) {
+            stage.dataset.timerState = 'warn';
+        } else {
+            stage.dataset.timerState = 'urgent';
+        }
+    }
+
+    syncStageGlow();
+    new MutationObserver(syncStageGlow).observe(timerEl, {
+        childList: true,
+        characterData: true,
+        subtree: true
+    });
+})();
+</script>
 </body>
 </html>
