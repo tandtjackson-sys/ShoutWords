@@ -16,7 +16,6 @@
     <!-- PWA Web Manifest -->
     <link rel="manifest" href="manifest.json">
 
-
     <!-- Mobile & iOS Home Screen Tags -->
     <meta name="theme-color" content="#7b2cbf">
     <meta name="mobile-web-app-capable" content="yes">
@@ -26,7 +25,6 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     <title>ShoutWords! - Free Fast-Paced Online Party Word Game</title>
 
-
     <!-- Social Media Open Graph Meta Tags -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ShoutWords!">
@@ -34,7 +32,6 @@
     <meta property="og:title" content="ShoutWords! - Free Fast-Paced Online Party Word Game">
     <meta property="og:description" content="Race against a 15-second timer in Classic mode, Daily Shouts, or synced Party Rooms! Free browser word game in English & Spanish.">
     <meta property="og:image" content="https://shoutwords.tech/assets/og-preview.png">
-
 
     <!-- Twitter / X Card Tags -->
     <meta name="twitter:card" content="summary_large_image">
@@ -53,7 +50,6 @@
         div.time-up-text {
             font-size: 1.8rem !important;
         }
-
 
         /* ==========================================
            PWA BANNER
@@ -79,11 +75,9 @@
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-
         .pwa-banner.hidden {
             display: none !important;
         }
-
 
         .pwa-banner-content {
             display: flex;
@@ -91,7 +85,6 @@
             gap: 12px;
             overflow: hidden;
         }
-
 
         .pwa-icon-wrapper {
             width: 44px;
@@ -103,19 +96,16 @@
             box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
         }
 
-
         .pwa-app-icon {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
-
         .pwa-text {
             display: flex;
             flex-direction: column;
         }
-
 
         .pwa-title {
             color: #ffffff;
@@ -125,13 +115,11 @@
             letter-spacing: 0.5px;
         }
 
-
         .pwa-subtext {
             color: #8a99ad;
             font-size: 0.75rem;
             margin-top: 2px;
         }
-
 
         .pwa-actions {
             display: flex;
@@ -139,7 +127,6 @@
             gap: 8px;
             flex-shrink: 0;
         }
-
 
         .pwa-btn-install {
             background: linear-gradient(135deg, #00f0ff 0%, #7000ff 100%);
@@ -155,11 +142,9 @@
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-
         .pwa-btn-install:active {
             transform: scale(0.95);
         }
-
 
         .pwa-btn-close {
             background: transparent;
@@ -172,13 +157,11 @@
             transition: color 0.2s ease;
         }
 
-
         .pwa-btn-close:hover {
             color: #ffffff;
         }
 
-
-      /* ==========================================
+        /* ==========================================
            MODE TOGGLE CONTAINER & BUTTONS
            ========================================== */
         .mode-toggle-container {
@@ -214,128 +197,125 @@
             overflow: hidden;
         }
 
-       .mode-btn:hover:not(.active) {
-    color: #e2e8f0;
-    border-color: rgba(0, 240, 255, 0.3);
-    background: rgba(0, 240, 255, 0.05);
-    box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
-}
+        .mode-btn:hover:not(.active) {
+            color: #e2e8f0;
+            border-color: rgba(0, 240, 255, 0.3);
+            background: rgba(0, 240, 255, 0.05);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
+        }
 
-.mode-btn.active {
-    color: #ffffff;
-    background: linear-gradient(135deg, rgba(0, 240, 255, 0.25) 0%, rgba(112, 0, 255, 0.35) 100%);
-    border-color: #00f0ff;
-    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4), inset 0 0 8px rgba(0, 240, 255, 0.2);
-    text-shadow: 0 0 8px rgba(0, 240, 255, 0.8);
-}
+        .mode-btn.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.25) 0%, rgba(112, 0, 255, 0.35) 100%);
+            border-color: #00f0ff;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4), inset 0 0 8px rgba(0, 240, 255, 0.2);
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.8);
+        }
 
-.mode-btn.active#dailyModeBtn {
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.35) 0%, rgba(91, 33, 182, 0.45) 100%);
-    border-color: #a78bfa;
-    box-shadow: 0 0 15px rgba(167, 139, 250, 0.35), inset 0 0 8px rgba(167, 139, 250, 0.2);
-    text-shadow: 0 0 8px rgba(167, 139, 250, 0.7);
-}
+        .mode-btn.active#dailyModeBtn {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.35) 0%, rgba(91, 33, 182, 0.45) 100%);
+            border-color: #a78bfa;
+            box-shadow: 0 0 15px rgba(167, 139, 250, 0.35), inset 0 0 8px rgba(167, 139, 250, 0.2);
+            text-shadow: 0 0 8px rgba(167, 139, 250, 0.7);
+        }
 
-.mode-btn:active {
-    transform: scale(0.96);
-}
+        .mode-btn:active {
+            transform: scale(0.96);
+        }
 
-/* Give page content room at the bottom so the fixed banner doesn't cover text */
-.game-container {
-    padding-bottom: 100px;
-}
+        .game-container {
+            padding-bottom: 100px;
+        }
 
-/* Uniform vertical spacing through the game field down to Reset Scores */
-.game-field-stack > * + *,
-.game-field-reset {
-    margin-top: 10px !important;
-}
+        .game-field-stack > * + *,
+        .game-field-reset {
+            margin-top: 10px !important;
+        }
 
-@media (max-width: 480px) {
-    .mode-toggle-container {
-        width: 90%;
-        gap: 6px;
-    }
-    .mode-btn {
-        flex: 1;
-        padding: 8px 12px;
-        font-size: 0.82rem;
-        text-align: center;
-    }
-}
+        @media (max-width: 480px) {
+            .mode-toggle-container {
+                width: 90%;
+                gap: 6px;
+            }
+            .mode-btn {
+                flex: 1;
+                padding: 8px 12px;
+                font-size: 0.82rem;
+                text-align: center;
+            }
+        }
 
-/* ==========================================
-   DAILY RESULTS MODAL STYLES
-   ========================================== */
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(10, 14, 26, 0.85);
-    backdrop-filter: blur(6px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-    animation: fadeIn 0.3s ease-out;
-}
+        /* ==========================================
+           DAILY RESULTS MODAL STYLES
+           ========================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(10, 14, 26, 0.85);
+            backdrop-filter: blur(6px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out;
+        }
 
-.modal-card {
-    background: linear-gradient(145deg, #1e293b, #0f172a);
-    border: 2px solid #38bdf8;
-    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.25);
-    border-radius: 18px;
-    padding: 30px;
-    width: 90%;
-    max-width: 420px;
-    text-align: center;
-    color: #ffffff;
-    box-sizing: border-box;
-}
+        .modal-card {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 2px solid #38bdf8;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.25);
+            border-radius: 18px;
+            padding: 30px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            color: #ffffff;
+            box-sizing: border-box;
+        }
 
-.modal-title {
-    font-family: 'Segoe UI Black', Arial-Black, sans-serif;
-    font-size: 1.6rem;
-    margin-top: 0;
-    margin-bottom: 20px;
-    color: #fef08a;
-    text-shadow: 0 2px 8px rgba(254, 240, 138, 0.3);
-}
+        .modal-title {
+            font-family: 'Segoe UI Black', Arial-Black, sans-serif;
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #fef08a;
+            text-shadow: 0 2px 8px rgba(254, 240, 138, 0.3);
+        }
 
-.stats-row {
-    display: flex;
-    justify-content: space-around;
-    gap: 10px;
-    margin-bottom: 20px;
-}
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
 
-.stat-box {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 12px 8px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
+        .stat-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 8px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-.stat-value {
-    font-size: 1.4rem;
-    font-weight: 900;
-    color: #38bdf8;
-}
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #38bdf8;
+        }
 
-.stat-label {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: #94a3b8;
-    margin-top: 4px;
-}
-
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
 
         .emoji-grid {
             font-size: 1.5rem;
@@ -344,13 +324,11 @@
             word-break: break-all;
         }
 
-
         .next-blurt-msg {
             font-size: 0.9rem;
             color: #cbd5e1;
             margin-bottom: 20px;
         }
-
 
         .share-btn {
             background: linear-gradient(135deg, #22c55e, #15803d);
@@ -366,23 +344,19 @@
             box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
         }
 
-
         .share-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(34, 197, 94, 0.6);
         }
 
-
         .share-btn:active {
             transform: translateY(1px);
         }
-
 
         @keyframes fadeIn {
             from { opacity: 0; transform: scale(0.95); }
             to { opacity: 1; transform: scale(1); }
         }
-
 
         /* ==========================================
            MAIN GAME STYLES
@@ -390,7 +364,7 @@
         :root {
             --primary-green: #10b981;
             --primary-green-hover: #059669;
-            --card-bg: rgba(10, 15, 30, 0.25);
+            --card-bg: rgba(10, 15, 28, 0.72);
             --card-border: rgba(255, 255, 255, 0.35);
             --accent-yellow: #f59e0b;
             --text-color: #f8fafc;
@@ -399,13 +373,12 @@
             --btn-red: #c62828;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
         }
-
 
         body {
             background-color: #000000;
@@ -421,7 +394,6 @@
             padding-bottom: 84px;
         }
 
-
         #starfield {
             position: fixed;
             top: 0;
@@ -431,7 +403,6 @@
             z-index: 0;
             pointer-events: none;
         }
-
 
         .ad-banner {
             display: flex;
@@ -470,7 +441,6 @@
             margin: 0;
         }
 
-
         .page-layout {
             display: flex;
             justify-content: center;
@@ -482,14 +452,12 @@
             z-index: 10;
         }
 
-
         .side-column {
             display: none;
             width: 160px;
             background-color: transparent;
             margin: 10px;
         }
-
 
         .ad-placeholder-vertical {
             width: 160px;
@@ -508,7 +476,6 @@
             padding: 10px;
         }
 
-
         .game-container {
             width: 100%;
             max-width: 650px;
@@ -520,7 +487,6 @@
             padding: 10px 20px 20px 20px;
         }
 
-
         header {
             width: 100%;
             display: flex;
@@ -528,14 +494,12 @@
             padding: 5px 0;
         }
 
-
         .logo-3d {
             width: 100%;
             max-width: 520px;
             height: auto;
             filter: drop-shadow(0px 12px 20px rgba(0, 0, 0, 0.85));
         }
-
 
         .rules-toggle-btn {
             background: rgba(255, 255, 255, 0.1);
@@ -553,37 +517,11 @@
             gap: 6px;
         }
 
-
         .rules-toggle-btn:hover {
             background: rgba(255, 255, 255, 0.2);
             color: #ffffff;
             transform: translateY(-1px);
         }
-
-
-        .btn-lang {
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--accent-yellow);
-            border: 1px solid var(--card-border);
-            padding: 8px 18px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            backdrop-filter: blur(5px);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-
-        .btn-lang:hover {
-            background: rgba(255, 255, 255, 0.2);
-            color: #ffffff;
-            transform: translateY(-1px);
-        }
-
 
         .rules-card {
             background: var(--card-bg);
@@ -600,36 +538,77 @@
             animation: fadeIn 0.3s ease;
         }
 
-
-        .rules-card kbd {
-            background: rgba(255, 255, 255, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            border-radius: 4px;
-            padding: 2px 6px;
-            font-size: 0.8rem;
-            color: var(--accent-yellow);
-            font-weight: 700;
-        }
-
-
-     .game-card {
-            background: var(--card-bg);
+        /* UNIFIED ARCADE STAGE (starfield-visible glass + breathing green/yellow/red border) */
+        .game-card.shout-stage {
             width: 100%;
+            max-width: 560px;
             padding: 22px 20px;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            border-radius: 22px;
+            border: 2px solid transparent;
+            background-image:
+                linear-gradient(rgba(10, 15, 28, 0.74), rgba(10, 15, 28, 0.74)),
+                linear-gradient(135deg, #22c55e 0%, #eab308 52%, #ef4444 100%);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            backdrop-filter: blur(8px);
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.7),
+                0 0 26px rgba(34, 197, 94, 0.22),
+                0 0 38px rgba(234, 179, 8, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 12px;
-            border: 1px solid var(--card-border);
             position: relative;
             overflow: hidden;
+            animation: stageBreathingGlow 5s ease-in-out infinite;
         }
 
-        .game-card > * {
-            margin-top: 0 !important;
-            margin-bottom: 0 !important;
+        .game-card.shout-stage[data-timer-state="warn"] {
+            background-image:
+                linear-gradient(rgba(10, 15, 28, 0.74), rgba(10, 15, 28, 0.74)),
+                linear-gradient(135deg, #84cc16 0%, #facc15 55%, #f97316 100%);
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.75),
+                0 0 34px rgba(250, 204, 21, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        .game-card.shout-stage[data-timer-state="urgent"] {
+            background-image:
+                linear-gradient(rgba(10, 15, 28, 0.76), rgba(10, 15, 28, 0.76)),
+                linear-gradient(135deg, #f97316 0%, #ef4444 60%, #dc2626 100%);
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.8),
+                0 0 42px rgba(239, 68, 68, 0.65),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            animation: stageUrgentBreath 0.9s ease-in-out infinite;
+        }
+
+        @keyframes stageBreathingGlow {
+            0%, 100% {
+                filter: brightness(0.95);
+            }
+            50% {
+                filter: brightness(1.16);
+            }
+        }
+
+        @keyframes stageUrgentBreath {
+            0%, 100% {
+                filter: brightness(0.98);
+            }
+            50% {
+                filter: brightness(1.22);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .game-card.shout-stage,
+            .game-card.shout-stage[data-timer-state="urgent"] {
+                animation: none;
+            }
         }
 
         .prompt-box {
@@ -668,151 +647,49 @@
 
         .play-btn {
             background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            color: white;
-            font-size: 1.65rem;
+            color: #f0fdf4;
+            font-size: 1.55rem;
             font-weight: 800;
-            padding: 13px 46px;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5), 0 4px 0 #047857;
-            transition: all 0.15s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            touch-action: manipulation;
-        }
-
-        .play-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.6), 0 6px 0 #047857;
-        }
-
-        .play-btn:active {
-            transform: translateY(3px);
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4), 0 1px 0 #047857;
-        }
-
-        .play-btn:focus {
-            outline: none;
-        }
-
-
-        .scoreboard-container {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-
-        .scoreboard {
-            background: var(--card-bg);
-            width: 100%;
-            padding: 20px 15px;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            gap: 15px;
-            border: 1px solid var(--card-border);
-        }
-
-
-        .team-score-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            flex: 1;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 12px 8px;
+            padding: 12px 40px;
+            border: 1px solid rgba(187, 247, 208, 0.72);
             border-radius: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            letter-spacing: 2px;
+            touch-action: manipulation;
+            backdrop-filter: blur(4px);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.65),
+                0 6px 18px rgba(22, 163, 74, 0.35);
         }
 
-
-        .team-label {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: #ffffff;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
-            margin-bottom: 4px;
-        }
-
-
-        .score-display {
-            font-size: 2.8rem;
-            font-weight: 900;
-            color: var(--accent-yellow);
-            text-shadow: 0 0 15px var(--accent-glow);
-            margin: 2px 0;
-        }
-
-
-        .score-controls {
-            display: flex;
-            gap: 10px;
+        /* Integrated Scoreboard inside .shout-stage */
+        .shout-stage .scoreboard {
             width: 100%;
+            display: flex;
+            flex-wrap: wrap;
             justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .shout-stage .team-box {
+            flex: 1;
+            min-width: 135px;
+            max-width: 220px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .shout-stage .score-reset-row {
+            width: 100%;
+            text-align: center;
             margin-top: 6px;
         }
-
-
-        .btn-score {
-            min-width: 52px;
-            min-height: 52px;
-            font-size: 1.8rem;
-            font-weight: bold;
-            border: none;
-            border-radius: 12px;
-            color: #ffffff;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            touch-action: manipulation;
-            transition: transform 0.1s ease;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-        }
-
-
-        .btn-score:active {
-            transform: scale(0.92);
-        }
-
-
-        .btn-plus {
-            background-color: var(--btn-green);
-            flex: 1;
-        }
-
-
-        .btn-minus {
-            background-color: var(--btn-red);
-            flex: 1;
-        }
-
-
-        .reset-score-btn {
-            background: rgba(239, 68, 68, 0.15);
-            color: #fca5a5;
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            padding: 6px 16px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-
-        .reset-score-btn:hover {
-            background: rgba(239, 68, 68, 0.3);
-            color: #ffffff;
-        }
-
 
         .seo-info-card {
             background: var(--card-bg);
@@ -828,7 +705,6 @@
             gap: 12px;
         }
 
-
         .seo-info-card h2 {
             color: var(--accent-yellow);
             font-size: 1.4rem;
@@ -836,13 +712,11 @@
             padding-bottom: 6px;
         }
 
-
         .seo-info-card h3 {
             color: #ffffff;
             font-size: 1.1rem;
             margin-top: 8px;
         }
-
 
         .seo-info-card p, .seo-info-card li {
             font-size: 0.9rem;
@@ -850,17 +724,14 @@
             color: #cbd5e1;
         }
 
-
         .seo-info-card ul {
             list-style: none;
             padding-left: 0;
         }
 
-
         .seo-info-card li {
             margin-bottom: 6px;
         }
-
 
         .faq-item {
             background: rgba(255, 255, 255, 0.04);
@@ -869,13 +740,11 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-
         .faq-item strong {
             color: var(--accent-yellow);
             display: block;
             margin-bottom: 4px;
         }
-
 
         @media screen and (min-width: 768px) {
             .side-column {
@@ -885,311 +754,56 @@
                 transform: translateY(-50%);
                 z-index: 100;
             }
-            .side-column-left {
-                left: 15px;
-            }
-            .side-column-right {
-                right: 15px;
-            }
+            .side-column-left { left: 15px; }
+            .side-column-right { right: 15px; }
         }
-
 
         @media (max-width: 480px) {
-            .timer {
-                font-size: 2.6rem;
-            }
-            .btn-score {
-                min-width: 44px;
-                min-height: 44px;
-                font-size: 1.5rem;
-            }
-            .score-display {
-                font-size: 2.2rem;
-            }
-            .team-label {
-                font-size: 0.82rem;
-            }
+            .timer { font-size: 2.6rem; }
         }
 
-.top-utility-bar,
-.mode-toggle-container,
-#roomModeWrapper {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 10px !important;
-    margin: 10px auto !important;
-}
+        .top-utility-bar,
+        .mode-toggle-container,
+        #roomModeWrapper {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 10px !important;
+            margin: 10px auto !important;
+        }
 
-.rules-toggle-btn,
-.mode-btn,
-#toggleRoomBarBtn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 8px 14px !important;
-    font-size: 0.9rem !important;
-    font-weight: 600 !important;
-    line-height: 1.2 !important;
-    border-radius: 10px !important;
-}
+        .mode-toggle-container {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+        }
 
-.game-card .prompt-box,
-.game-card .letter-display,
-.game-card .timer,
-.game-card .play-btn {
-    margin-top: 10px !important;
-    margin-bottom: 10px !important;
-}
+        .page-layout {
+            justify-content: space-between !important;
+            max-width: 1200px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
 
-.play-btn {
-    padding: 12px 34px !important;
-    font-size: 1.25rem !important;
-    font-weight: 800 !important;
-    letter-spacing: 1.5px !important;
-    color: #ecfdf5 !important;
-    border-radius: 14px !important;
-    border: 1px solid rgba(167, 243, 208, 0.55) !important;
-    background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(0, 0, 0, 0.18) 100%),
-        linear-gradient(135deg, rgba(6, 95, 70, 0.72) 0%, rgba(4, 47, 46, 0.78) 100%) !important;
-    box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.55),
-        0 8px 20px rgba(4, 47, 46, 0.45) !important;
-    backdrop-filter: blur(6px) !important;
-    cursor: pointer !important;
-}
+        .game-container {
+            flex: 0 1 600px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+        }
 
-        /* Center the logo cleanly over the gameplay card and give it a glassy sheen */
-header {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-}
-
-.logo-3d {
-    display: block;
-    margin: 0 auto;
-    max-width: 520px;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 6px 18px rgba(250, 204, 21, 0.25));
-}
-
-/* Remove the oval/pill wrapper around Classic & Daily Shouts */
-.mode-toggle-container {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    gap: 10px !important;
-    margin: 8px auto !important;
-}
-
-#roomModeWrapper {
-    margin: 8px auto 6px auto !important;
-}
-
-/* Tighten vertical spacing between Party button, prompt, letter, timer, and PLAY */
-.game-card .prompt-box {
-    margin-top: 8px !important;
-    margin-bottom: 4px !important;
-}
-
-.game-card .letter-display {
-    margin-top: 2px !important;
-    margin-bottom: 4px !important;
-}
-
-.game-card .timer {
-    margin-top: 2px !important;
-    margin-bottom: 10px !important;
-}
-
-.game-card .play-btn {
-    margin-top: 4px !important;
-    margin-bottom: 6px !important;
-}
-
-/* Standardize utility/mode/room buttons without overriding red or custom-colored buttons */
-.top-utility-bar .rules-toggle-btn,
-.mode-toggle-container .mode-btn,
-#roomModeWrapper .rules-toggle-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 8px 14px !important;
-    font-size: 0.9rem !important;
-    font-weight: 600 !important;
-    line-height: 1.2 !important;
-    border-radius: 10px !important;
-}
-
-/* Keep any red scoring/reset/penalty buttons distinctly red */
-button[class*="red"],
-button[id*="red"],
-.score-btn-red,
-.btn-red {
-    background: linear-gradient(180deg, rgba(248, 113, 113, 0.72), rgba(185, 28, 28, 0.82)) !important;
-    border-color: rgba(254, 202, 202, 0.65) !important;
-    color: #fff5f5 !important;
-}
-
-/* Brighter, translucent, glossy green PLAY button */
-.play-btn {
-    padding: 11px 32px !important;
-    font-size: 1.2rem !important;
-    font-weight: 800 !important;
-    letter-spacing: 1.5px !important;
-    color: #f0fdf4 !important;
-    border-radius: 14px !important;
-    border: 1px solid rgba(187, 247, 208, 0.7) !important;
-    background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 46%, rgba(16, 185, 129, 0.12) 100%),
-        linear-gradient(135deg, rgba(22, 163, 74, 0.52) 0%, rgba(21, 128, 61, 0.58) 100%) !important;
-    box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.65),
-        0 6px 18px rgba(22, 163, 74, 0.35) !important;
-    backdrop-filter: blur(4px) !important;
-    cursor: pointer !important;
-}
-
-        header {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    width: 100% !important;
-    margin: 0 auto !important;
-}
-
-.logo-3d {
-    display: block !important;
-    margin: 0 auto !important;
-    width: 100% !important;
-    max-width: 520px !important;
-    height: auto !important;
-}
-
-.game-container,
-.game-card {
-    margin-left: auto !important;
-    margin-right: auto !important;
-}
-
-.play-btn {
-    padding: 12px 40px !important;
-    font-size: 1.55rem !important;
-    font-weight: 800 !important;
-    letter-spacing: 2px !important;
-    color: #f0fdf4 !important;
-    border-radius: 14px !important;
-    border: 1px solid rgba(187, 247, 208, 0.72) !important;
-    background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 46%, rgba(16, 185, 129, 0.12) 100%),
-        linear-gradient(135deg, rgba(22, 163, 74, 0.54) 0%, rgba(21, 128, 61, 0.60) 100%) !important;
-    box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.65),
-        0 6px 18px rgba(22, 163, 74, 0.35) !important;
-    backdrop-filter: blur(4px) !important;
-    cursor: pointer !important;
-}
-
-/* Keep game-card centered and matching the gameplay column width */
-.game-card {
-    max-width: 560px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-}
-
-header,
-header .logo-3d {
-    margin-left: auto !important;
-    margin-right: auto !important;
-}
-
-/* Override any earlier left/transform offset on the logo so it matches the top buttons */
-header .logo-3d,
-.logo-3d {
-    position: static !important;
-    left: auto !important;
-    right: auto !important;
-    transform: none !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    display: block !important;
-}
-
-/* Center the main gameplay column & stack evenly */
-main,
-.main-content,
-.game-wrapper,
-.game-container,
-.game-card,
-.rules-card {
-    margin-left: auto !important;
-    margin-right: auto !important;
-}
-
-.game-card {
-    max-width: 560px !important;
-    width: 100% !important;
-}
-
-header,
-header .logo-3d {
-    margin-left: auto !important;
-    margin-right: auto !important;
-    display: block !important;
-}
-
-/* Keep all main column children centered inside .game-container */
-.game-container {
-    flex: 1 1 auto;
-    max-width: 680px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.game-container > footer,
-.game-container footer {
-    width: 100%;
-    text-align: center;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* 2. Center the main game column evenly between the left and right skyscrapers */
-.page-layout {
-    justify-content: space-between !important;
-    max-width: 1200px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-}
-
-.game-container {
-    flex: 0 1 600px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-}
-
-/* 3. Keep the footer centered directly beneath the game card */
-footer {
-    width: 100% !important;
-    max-width: 600px !important;
-    margin: 24px auto 0 auto !important;
-    text-align: center !important;
-}
-        
+        footer {
+            width: 100% !important;
+            max-width: 600px !important;
+            margin: 24px auto 0 auto !important;
+            text-align: center !important;
+        }
     </style>
-
 
     <!-- Structured Data / SEO Schema Markup -->
     <script type="application/ld+json">
@@ -1205,54 +819,9 @@ footer {
           "genre": "Party Game",
           "operatingSystem": "All",
           "browserRequirements": "Requires JavaScript. Requires HTML5.",
-          "offers": {
-            "@type": "Offer",
-            "price": "0.00",
-            "priceCurrency": "USD"
-          },
+          "offers": { "@type": "Offer", "price": "0.00", "priceCurrency": "USD" },
           "description": "ShoutWords! is a fast-paced, free online party word game designed to test quick-thinking skills, vocabulary, and reaction speed.",
-          "author": {
-            "@type": "Organization",
-            "name": "ShoutWords!"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "@id": "https://shoutwords.tech/#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Is ShoutWords! free to play?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, ShoutWords! is 100% free to play on desktop, tablet, and mobile devices."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How many players can play?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "ShoutWords! works great solo or in pairs all the way up to large groups split into teams or playing via a Party / Stream Room Code. Bigger groups bring faster shouts and even funnier answers."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Can I play on my phone?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes! The game is designed for mobile and desktop browsers and can even be installed to your home screen for quick access."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Are the rules strict?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Not at all! The game is built for maximum fun—just agree on any house rules with your group before starting a round."
-              }
-            }
-          ]
+          "author": { "@type": "Organization", "name": "ShoutWords!" }
         }
       ]
     }
@@ -1271,11 +840,8 @@ footer {
         <span>Advertisement (Bottom Banner)</span>
     </div>
 
-
     <!-- Page Layout Wrapper with Side Banners -->
     <div class="page-layout">
-
-
         <!-- Left Skyscraper Banner -->
         <aside class="side-column side-column-left">
             <div class="ad-placeholder-vertical">
@@ -1283,28 +849,24 @@ footer {
             </div>
         </aside>
 
-<!-- Main Game Container -->
-      <div class="game-container">
-
+        <!-- Main Game Container -->
+        <div class="game-container">
             <div class="top-utility-bar">
                 <button id="rules-btn" class="rules-toggle-btn" onclick="toggleRules()">
                     <span id="rulesText">❓ How to Play</span>
                 </button>
-
                 <button id="lang-toggle-btn" class="rules-toggle-btn" onclick="toggleLanguage()">
                     <span>🇪🇸 Español</span>
                 </button>
-
                 <button id="categories-btn" class="rules-toggle-btn" onclick="toggleCategoryPanel()">
                     <span id="categoriesText">🎯 Categories</span>
                 </button>
-
                 <button class="rules-toggle-btn" id="fullscreenToggleBtn" onclick="toggleFullScreen()">
                     <span id="fullscreenText">🖵 Fullscreen</span>
                 </button>
             </div>
 
-            <!-- CATEGORIES DRAWER (placed cleanly below button bar) -->
+            <!-- CATEGORIES DRAWER -->
             <section class="rules-card" id="categoryPanel" style="display: none; padding: 14px; margin: 10px auto; max-width: 600px; background: rgba(15, 23, 42, 0.94); color: #f8fafc; border-radius: 12px; border: 1px solid #334155; box-shadow: 0 4px 12px rgba(0,0,0,0.4); text-align: center;">
                 <div id="categoryPanelTitle" style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 10px; font-weight: 600;">
                     Choose a Category Deck (Classic Mode):
@@ -1325,83 +887,79 @@ footer {
                 </div>
             </section>
 
-            <!-- RULES CARD (placed cleanly below button bar) -->
-            <section class="rules-card" id="rulesCard" style="display: none; padding: 15px; margin: 10px auto; max-width: 600px; background: #1e293b; color: #f8fafc; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
-                <!-- The JavaScript translation block will automatically fill this in! -->
-            </section>
+            <!-- RULES CARD -->
+            <section class="rules-card" id="rulesCard" style="display: none; padding: 15px; margin: 10px auto; max-width: 600px; background: #1e293b; color: #f8fafc; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);"></section>
 
-        <!-- HEADER & GLASSY TRANSLUCENT LOGO -->
-<header>
-    <img src="assets/shoutwords-logo.jpg"
-         alt="ShoutWords! - Fast-Paced Online Party Game"
-         class="logo-3d"
-         style="border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), 0 0 28px rgba(250, 204, 21, 0.22);" />
-</header>
+            <!-- HEADER & LOGO -->
+            <header>
+                <img src="assets/shoutwords-logo.jpg"
+                     alt="ShoutWords! - Fast-Paced Online Party Game"
+                     class="logo-3d"
+                     style="border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), 0 0 28px rgba(250, 204, 21, 0.22);" />
+            </header>
 
-           <!-- MAIN GAME CARD -->
-            <main class="game-card">
-                <!-- MODE TOGGLE BUTTONS (matched to standard button size) -->
+            <!-- UNIFIED ARCADE STAGE -->
+            <main class="game-card shout-stage" data-timer-state="idle">
                 <div class="mode-toggle-container">
                     <button id="randomModeBtn" class="mode-btn rules-toggle-btn active">✨ Classic</button>
                     <button id="dailyModeBtn" class="mode-btn rules-toggle-btn">📅 Daily Shouts</button>
                 </div>
 
-     <!-- PARTY / STREAM ROOM CODE BAR -->
-<div id="roomModeWrapper" style="width: 100%; max-width: 100%; box-sizing: border-box; text-align: center;">
-    <button type="button" id="toggleRoomBarBtn" class="rules-toggle-btn" onclick="toggleRoomPanel()" style="max-width: 100%; white-space: normal; box-sizing: border-box;">
-        📡 Party / Stream Room Code
-    </button>
-
-    <div id="roomPanel" style="display: none; margin-top: 6px; padding: 6px; background: rgba(15, 23, 42, 0.92); border: 1px solid #334155; border-radius: 12px; width: 100%; max-width: 100%; box-sizing: border-box; overflow: hidden;">
-        <div style="display: flex; flex-wrap: nowrap; gap: 4px; justify-content: center; align-items: center; width: 100%; min-width: 0; box-sizing: border-box;">
-            <input type="text" id="roomCodeInput" maxlength="6" size="8" placeholder="CODE" oninput="handleRoomInput(this.value)" style="flex: 0 1 9.2ch; width: 9.2ch !important; min-width: 8.5ch !important; max-width: 10ch !important; padding: 6px 4px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #fff; font-weight: bold; text-align: center; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.85rem; box-sizing: border-box;">
-            <button type="button" id="newRoomBtn" onclick="createNewRoom()" style="flex: 0 0 auto; min-width: 0; padding: 6px 7px; border-radius: 8px; border: 1px solid rgba(125, 211, 252, 0.55); background: rgba(14, 116, 144, 0.35); color: #e0f2fe; font-weight: bold; cursor: pointer; font-size: 0.76rem; line-height: 1.1; white-space: nowrap; box-sizing: border-box;">💎 New</button>
-            <button type="button" id="shareRoomBtn" onclick="copyRoomLink()" style="flex: 0 0 auto; min-width: 0; padding: 6px 7px; border-radius: 8px; border: 1px solid #475569; background: #334155; color: #fff; font-weight: bold; cursor: pointer; font-size: 0.76rem; line-height: 1.1; white-space: nowrap; box-sizing: border-box;">🔗 Share</button>
-        </div>
-        <div id="roomStatusText" style="margin-top: 6px; font-size: 0.75rem; color: #94a3b8; text-align: center; word-wrap: break-word;">
-            Enter the same code on all phones to sync!
-        </div>
-    </div>
-</div>
-
-
-<button type="button" id="yesterdayBlurtsBtn" class="rules-toggle-btn" style="display: none;">
-    ⏮️ Yesterday's Daily Shouts!
-</button>
-
-<div id="roundCounter" style="display: none; font-size: 1rem; color: #94a3b8; font-weight: 600; text-align: center; margin-bottom: 6px;"></div>
-<div class="prompt-box" id="promptDisplay">Press PLAY or hit Spacebar to start!</div>
-<div class="letter-display" id="letterDisplay">-</div>
-<div class="timer" id="timerDisplay">15</div>
-<button class="play-btn" id="playBtn" onclick="if(isDailyMode){ if(initDailyMode()){ playRound(); } } else { playRound(); }">PLAY!</button>
-<button type="button" id="answersBtn" class="rules-toggle-btn" disabled style="opacity: 0.6; cursor: not-allowed; pointer-events: none; margin-top: 10px;">
-    💡 Answers
-</button>
-</main>
-<!-- SCOREBOARD -->
-            <section class="scoreboard" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 14px 0;">
-                <div class="team-box" style="flex: 1; min-width: 135px; max-width: 210px; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 10px; text-align: center;">
-                    <div id="team1Label" contenteditable="true" style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 4px;">Player / Team 1</div>
-                    <div id="team1Score" style="font-size: 2rem; font-weight: 900; color: #ffd700; margin: 4px 0;">0</div>
-                    <div style="display: flex; justify-content: center; gap: 10px;">
-                        <button type="button" onclick="adjustScore('team1', -1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: #dc2626; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">−</button>
-                        <button type="button" onclick="adjustScore('team1', 1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: #10b981; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">+</button>
+                <!-- PARTY / STREAM ROOM CODE BAR -->
+                <div id="roomModeWrapper" style="width: 100%; max-width: 100%; box-sizing: border-box; text-align: center;">
+                    <button type="button" id="toggleRoomBarBtn" class="rules-toggle-btn" onclick="toggleRoomPanel()">
+                        📡 Party / Stream Room Code
+                    </button>
+                    <div id="roomPanel" style="display: none; margin-top: 6px; padding: 6px; background: rgba(15, 23, 42, 0.92); border: 1px solid #334155; border-radius: 12px; width: 100%;">
+                        <div style="display: flex; flex-wrap: nowrap; gap: 4px; justify-content: center; align-items: center;">
+                            <input type="text" id="roomCodeInput" maxlength="6" size="8" placeholder="CODE" oninput="handleRoomInput(this.value)" style="width: 9.2ch; padding: 6px 4px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #fff; font-weight: bold; text-align: center; text-transform: uppercase;">
+                            <button type="button" id="newRoomBtn" onclick="createNewRoom()" style="padding: 6px 7px; border-radius: 8px; border: 1px solid rgba(125, 211, 252, 0.55); background: rgba(14, 116, 144, 0.35); color: #e0f2fe; font-weight: bold; cursor: pointer; font-size: 0.76rem;">💎 New</button>
+                            <button type="button" id="shareRoomBtn" onclick="copyRoomLink()" style="padding: 6px 7px; border-radius: 8px; border: 1px solid #475569; background: #334155; color: #fff; font-weight: bold; cursor: pointer; font-size: 0.76rem;">🔗 Share</button>
+                        </div>
+                        <div id="roomStatusText" style="margin-top: 6px; font-size: 0.75rem; color: #94a3b8; text-align: center;">
+                            Enter the same code on all phones to sync!
+                        </div>
                     </div>
                 </div>
 
-                <div class="team-box" style="flex: 1; min-width: 135px; max-width: 210px; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 10px; text-align: center;">
-                    <div id="team2Label" contenteditable="true" style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 4px;">Player / Team 2</div>
-                    <div id="team2Score" style="font-size: 2rem; font-weight: 900; color: #ffd700; margin: 4px 0;">0</div>
-                    <div style="display: flex; justify-content: center; gap: 10px;">
-                        <button type="button" onclick="adjustScore('team2', -1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: #dc2626; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">−</button>
-                        <button type="button" onclick="adjustScore('team2', 1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: #10b981; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">+</button>
-                    </div>
-                </div>
-            </section>
+                <button type="button" id="yesterdayBlurtsBtn" class="rules-toggle-btn" style="display: none;">
+                    ⏮️ Yesterday's Daily Shouts!
+                </button>
 
-            <div style="text-align: center; margin-top: 10px;">
-                <button type="button" id="resetBtn" onclick="resetScores()" style="padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(30, 41, 59, 0.9); color: #f8fafc; font-size: 0.9rem; font-weight: 600; cursor: pointer;">Reset Scores</button>
-            </div>
+                <div id="roundCounter" style="display: none; font-size: 1rem; color: #94a3b8; font-weight: 600; text-align: center;"></div>
+                <div class="prompt-box" id="promptDisplay">Press PLAY or hit Spacebar to start!</div>
+                <div class="letter-display" id="letterDisplay">-</div>
+                <div class="timer" id="timerDisplay">15</div>
+                <button class="play-btn" id="playBtn" onclick="if(isDailyMode){ if(initDailyMode()){ playRound(); } } else { playRound(); }">PLAY!</button>
+                <button type="button" id="answersBtn" class="rules-toggle-btn" disabled style="opacity: 0.6; cursor: not-allowed; pointer-events: none;">
+                    💡 Answers
+                </button>
+
+                <!-- INTEGRATED SCOREBOARD -->
+                <section class="scoreboard">
+                    <div class="team-box">
+                        <div id="team1Label" contenteditable="true" style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 4px;">Player / Team 1</div>
+                        <div id="team1Score" style="font-size: 2rem; font-weight: 900; color: #ffd700; margin: 4px 0;">0</div>
+                        <div style="display: flex; justify-content: center; gap: 10px;">
+                            <button type="button" onclick="adjustScore('team1', -1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: #dc2626; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">−</button>
+                            <button type="button" onclick="adjustScore('team1', 1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: #10b981; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">+</button>
+                        </div>
+                    </div>
+
+                    <div class="team-box">
+                        <div id="team2Label" contenteditable="true" style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 4px;">Player / Team 2</div>
+                        <div id="team2Score" style="font-size: 2rem; font-weight: 900; color: #ffd700; margin: 4px 0;">0</div>
+                        <div style="display: flex; justify-content: center; gap: 10px;">
+                            <button type="button" onclick="adjustScore('team2', -1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: #dc2626; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">−</button>
+                            <button type="button" onclick="adjustScore('team2', 1)" style="width: 36px; height: 36px; border-radius: 8px; border: none; background: #10b981; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">+</button>
+                        </div>
+                    </div>
+
+                    <div class="score-reset-row">
+                        <button type="button" id="resetBtn" onclick="resetScores()" style="padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(30, 41, 59, 0.9); color: #f8fafc; font-size: 0.9rem; font-weight: 600; cursor: pointer;">Reset Scores</button>
+                    </div>
+                </section>
+            </main>
 
             <script>
             window.selectedCategoryDeck = window.selectedCategoryDeck || 'all';
@@ -1435,15 +993,11 @@ footer {
                 const deckKey = window.selectedCategoryDeck || 'all';
 
                 const panelTitleEl = document.getElementById('categoryPanelTitle');
-                if (panelTitleEl) {
-                    panelTitleEl.textContent = pack.panelTitle;
-                }
+                if (panelTitleEl) panelTitleEl.textContent = pack.panelTitle;
 
                 document.querySelectorAll('.category-deck-btn').forEach(btn => {
                     const key = btn.getAttribute('data-deck');
-                    if (key && pack.decks[key]) {
-                        btn.textContent = pack.decks[key];
-                    }
+                    if (key && pack.decks[key]) btn.textContent = pack.decks[key];
                 });
 
                 const btnText = document.getElementById('categoriesText');
@@ -1459,44 +1013,31 @@ footer {
             function toggleCategoryPanel() {
                 syncCategoryDrawerLanguage(window.currentLang || 'en');
                 const panel = document.getElementById('categoryPanel');
-                if (panel) {
-                    panel.style.display = (panel.style.display === 'none') ? 'block' : 'none';
-                }
+                if (panel) panel.style.display = (panel.style.display === 'none') ? 'block' : 'none';
             }
 
             function selectCategoryDeck(deckKey) {
                 window.selectedCategoryDeck = deckKey;
-
                 document.querySelectorAll('.category-deck-btn').forEach(btn => {
                     const isSelected = btn.getAttribute('data-deck') === deckKey;
                     btn.classList.toggle('active', isSelected);
                     btn.style.borderColor = isSelected ? '#00f0ff' : '';
                     btn.style.color = isSelected ? '#ffffff' : '';
                 });
-
                 syncCategoryDrawerLanguage(window.currentLang || 'en');
-
                 if (typeof window.resetClassicDeckForCategory === 'function') {
                     window.resetClassicDeckForCategory(deckKey);
                 }
-
                 const panel = document.getElementById('categoryPanel');
                 if (panel) panel.style.display = 'none';
             }
 
-            document.addEventListener('DOMContentLoaded', () => {
-                syncCategoryDrawerLanguage(window.currentLang || 'en');
-            });
-
-            document.addEventListener('click', () => {
-                syncCategoryDrawerLanguage(window.currentLang || 'en');
-            });
+            document.addEventListener('DOMContentLoaded', () => syncCategoryDrawerLanguage(window.currentLang || 'en'));
+            document.addEventListener('click', () => syncCategoryDrawerLanguage(window.currentLang || 'en'));
 
             function toggleRoomPanel() {
                 const panel = document.getElementById('roomPanel');
-                if (panel) {
-                    panel.style.display = (panel.style.display === 'none') ? 'block' : 'none';
-                }
+                if (panel) panel.style.display = (panel.style.display === 'none') ? 'block' : 'none';
             }
 
             function handleRoomInput(val) {
@@ -1504,15 +1045,9 @@ footer {
                 const statusEl = document.getElementById('roomStatusText');
                 const isEs = (window.currentLang === 'es');
                 if (statusEl) {
-                    if (clean) {
-                        statusEl.innerText = isEs
-                            ? `🟢 Sincronizado con Sala: ${clean} (¡Todos presionen JUGAR al mismo tiempo!)`
-                            : `🟢 Synced to Room: ${clean} (Everyone tap PLAY at the same time!)`;
-                    } else {
-                        statusEl.innerText = isEs
-                            ? '¡Ingresa el mismo código en todos los teléfonos para sincronizar!'
-                            : 'Enter the same code on all phones to sync!';
-                    }
+                    statusEl.innerText = clean
+                        ? (isEs ? `🟢 Sincronizado con Sala: ${clean}` : `🟢 Synced to Room: ${clean}`)
+                        : (isEs ? '¡Ingresa el mismo código en todos los teléfonos para sincronizar!' : 'Enter the same code on all phones to sync!');
                     statusEl.style.color = clean ? '#4ade80' : '#94a3b8';
                 }
             }
@@ -1524,77 +1059,40 @@ footer {
                 handleRoomInput(newCode);
             }
 
-      function copyRoomLink() {
-                if (!window.activeRoomCode) {
-                    createNewRoom();
-                }
+            function copyRoomLink() {
+                if (!window.activeRoomCode) createNewRoom();
                 const isEs = (window.currentLang === 'es');
                 const shareUrl = `${window.location.origin}/?code=${window.activeRoomCode}`;
                 navigator.clipboard.writeText(shareUrl).then(() => {
                     const statusEl = document.getElementById('roomStatusText');
                     if (statusEl) {
-                        statusEl.innerText = isEs
-                            ? `✅ ¡Enlace copiado! Envía el código ${window.activeRoomCode} a los jugadores.`
-                            : `✅ Link copied! Send code ${window.activeRoomCode} to players.`;
+                        statusEl.innerText = isEs ? `✅ ¡Enlace copiado! ${window.activeRoomCode}` : `✅ Link copied! ${window.activeRoomCode}`;
                         statusEl.style.color = '#fbbf24';
                     }
                 }).catch(() => {});
             }
             </script>
 
-   <!-- FOOTER -->
-    <footer style="text-align: center; margin-top: 30px; padding: 20px; font-size: 0.9em; color: #8a99ad; position: relative; z-index: 10; width: 100%;">
-        <p id="footer-copyright">&copy; 2026 ShoutWords! All rights reserved.</p>
-        <p>
-            <a href="/blog/" id="footer-guides-link" style="color: #4dabf7; margin: 0 10px; text-decoration: none;">Guides</a> |
-            <a href="javascript:void(0);" id="footer-about-link" onclick="openAboutModal(); return false;" style="color: #4dabf7; margin: 0 10px; text-decoration: none;">About</a> | 
-            <a href="teachers.html" id="footer-teachers-link" style="color: #4dabf7; margin: 0 10px; text-decoration: none;">For Teachers</a> | 
-            <a href="privacy.html" id="footer-privacy-link" style="color: #4dabf7; margin: 0 10px; text-decoration: none;">Privacy Policy</a> | 
-            <a href="https://myadcenter.google.com/" id="footer-ads-link" target="_blank" rel="noopener noreferrer" style="color: #4dabf7; margin: 0 10px; text-decoration: none;">Ad Settings</a>
-        </p>
-   </footer>
+            <!-- FOOTER -->
+            <footer style="text-align: center; margin-top: 30px; padding: 20px; font-size: 0.9em; color: #8a99ad; position: relative; z-index: 10; width: 100%;">
+                <p id="footer-copyright">&copy; 2026 ShoutWords! All rights reserved.</p>
+                <p>
+                    <a href="/blog/" id="footer-guides-link" style="color: #4dabf7; margin: 0 10px; text-decoration: none;">Guides</a> |
+                    <a href="javascript:void(0);" id="footer-about-link" onclick="openAboutModal(); return false;" style="color: #4dabf7; margin: 0 10px; text-decoration: none;">About</a> |
+                    <a href="teachers.html" id="footer-teachers-link" style="color: #4dabf7; margin: 0 10px; text-decoration: none;">For Teachers</a> |
+                    <a href="privacy.html" id="footer-privacy-link" style="color: #4dabf7; margin: 0 10px; text-decoration: none;">Privacy Policy</a> |
+                    <a href="https://myadcenter.google.com/" id="footer-ads-link" target="_blank" rel="noopener noreferrer" style="color: #4dabf7; margin: 0 10px; text-decoration: none;">Ad Settings</a>
+                </p>
+            </footer>
 
-
-          <!-- SEO & INFO SECTION -->
+            <!-- SEO & INFO SECTION -->
             <section class="seo-info-card" id="about-section-1" style="width: 100%; max-width: 760px; margin: 20px auto; padding: 20px; box-sizing: border-box; text-align: left;">
                 <h2>About ShoutWords!</h2>
-                <p><strong>ShoutWords!</strong> is a fast-paced, free online party word game designed to test your quick-thinking skills, vocabulary, and reaction speed. Whether you are hosting a game night with friends, playing with family, running a classroom warm-up, or playing solo, <strong>ShoutWords!</strong> delivers instant fun right in your web browser in both English and Spanish.</p>
-
+                <p><strong>ShoutWords!</strong> is a fast-paced, free online party word game designed to test your quick-thinking skills, vocabulary, and reaction speed.</p>
                 <h3>How It Works</h3>
-                <p>Each round reveals a category prompt and a starting letter. Once the timer starts, players race against a 15-second countdown to shout out a matching word before time runs out. Play spontaneous rounds in <strong>Classic</strong> mode, tackle the 10-round <strong>Daily Shouts</strong> challenge to build your streak, or enter a shared <strong>Party / Stream Room Code</strong> to sync rounds across multiple phones or streams.</p>
-
-                <h3>Key Features</h3>
-                <ul>
-                    <li>⚡ <strong>Instant Browser Play:</strong> No downloads, account sign-ups, or installations required—play on desktop, tablet, or mobile.</li>
-                    <li>📅 <strong>Daily Shouts &amp; Streaks:</strong> Take on a fresh 10-round daily word challenge and share your results.</li>
-                    <li>📡 <strong>Party / Stream Room Sync:</strong> Use a shared room code to keep players in sync for parties, family gatherings, and livestreams.</li>
-                    <li>🌐 <strong>English &amp; Spanish Support:</strong> Switch seamlessly between English and Spanish prompts and interface text.</li>
-                    <li>👥 <strong>Interactive Scoreboard:</strong> Track points for individuals or teams and reset anytime with one tap.</li>
-                </ul>
-
-                <h3>Frequently Asked Questions</h3>
-                <div class="faq-item">
-                    <strong>Q: Is ShoutWords! free to play?</strong>
-                    <p>Yes, ShoutWords! is 100% free to play on desktop, tablet, and mobile browsers.</p>
-                </div>
-                <div class="faq-item">
-                    <strong>Q: How many players can play?</strong>
-                    <p>ShoutWords! works great solo or in pairs all the way up to large groups split into teams or playing via a Party / Stream Room Code. Bigger groups bring faster shouts and even funnier answers.</p>
-                </div>
-                <div class="faq-item">
-                    <strong>Q: Can I play on my phone?</strong>
-                    <p>Yes! The game is designed for mobile and desktop browsers and can even be installed to your home screen for quick access.</p>
-                </div>
-                <div class="faq-item">
-                    <strong>Q: Are the rules strict?</strong>
-                    <p>Not at all! The game is built for maximum fun—just agree on any house rules with your group before starting a round.</p>
-                </div>
+                <p>Each round reveals a category prompt and a starting letter. Race against a 15-second countdown in <strong>Classic</strong> mode, tackle <strong>Daily Shouts</strong>, or use a <strong>Party / Stream Room Code</strong>.</p>
             </section>
-
-
-
-        </div> <!-- /.game-container -->
-
+        </div>
 
         <!-- Right Skyscraper Banner -->
         <aside class="side-column side-column-right">
@@ -1602,106 +1100,40 @@ footer {
                 <span>Advertisement<br>(Right Skyscraper 160x600)</span>
             </div>
         </aside>
+    </div>
 
-
-    </div> <!-- /.page-layout -->
-
-   
-
-
-
-
-   <!-- ABOUT MODAL POPUP -->
+    <!-- ABOUT MODAL POPUP -->
     <div id="about-modal" class="modal-overlay" style="display: none;">
         <div id="about-section-2" class="modal-card" style="max-width: 650px; width: 90%; max-height: 90vh; overflow-y: auto; text-align: left; padding: 30px; position: relative; border-radius: 12px;">
             <button id="close-about-btn" style="position: absolute; top: 15px; right: 15px; background: none; border: none; color: #ffffff; font-size: 1.5rem; cursor: pointer;">&times;</button>
-            
             <h2 style="color: #00f5d4; font-size: 1.8rem; margin-bottom: 16px;">About ShoutWords!</h2>
-            
             <p style="margin-bottom: 14px; line-height: 1.6;">
-                Welcome to <strong>ShoutWords!</strong> — a digital adaptation of a tabletop word game I originally created as a teenager back in 1984, which I called <em>Word Wit</em>. I copyrighted the rules with the federal government and sold copies at local bookstores and mail-order. Four years later, Milton Bradley released a similar game called <em>Scattergories</em>, which went on to become an incredible hit.
-            </p>
-
-            <p style="margin-bottom: 14px; line-height: 1.6;">
-                The original inspiration came from my Mother, who grew up playing a similar word association game in Germany. She taught us how to play, and it became a beloved family favorite over the years. The biggest drawback was always needing pencil and paper to write everything down — this digital version completely solves that issue!
-            </p>
-
-            <h3 style="color: #7b2cbf; font-size: 1.3rem; margin-top: 20px; margin-bottom: 10px;">How You Can Play</h3>
-            <p style="margin-bottom: 14px; line-height: 1.6;">
-                <strong>ShoutWords!</strong> is free to play right in your browser with no sign-ups, downloads, or accounts required. Jump into rapid-fire rounds in <strong>Classic</strong> mode, take on the 10-round <strong>Daily Shouts</strong> challenge to build your streak, or share a <strong>Party / Stream Room Code</strong> to play in sync across multiple phones and livestreams in both English and Spanish.
-            </p>
-
-            <h3 style="color: #7b2cbf; font-size: 1.3rem; margin-top: 20px; margin-bottom: 10px;">Exercise for the Brain</h3>
-            <p style="margin-bottom: 14px; line-height: 1.6;">
-                ShoutWords! is designed for players of all ages. It offers youngsters a fun way to develop vocabulary and cognitive processing speed, while helping older adults keep their minds sharp and active — think of it as light exercise for your brain!
-            </p>
-
-            <h3 style="color: #7b2cbf; font-size: 1.3rem; margin-top: 20px; margin-bottom: 10px;">Behind the Project &amp; Feedback</h3>
-            <p style="margin-bottom: 14px; line-height: 1.6;">
-                I built this web version with assistance from Gemini. Built-in voice announcements vary across devices — sounding crisp on Android devices and Firefox, while iOS behavior depends on your device's system speech settings.
-            </p>
-
-            <p style="margin-bottom: 14px; line-height: 1.6;">
-                Have thoughts, bug reports, or category ideas? Reach out anytime:
-            </p>
-
-            <p style="text-align: center; margin-top: 18px;">
-                <a href="mailto:shoutwordsmail@gmail.com?subject=ShoutWords!%20Feedback" 
-                   style="display: inline-block; background: #00f5d4; color: #0b0d19; padding: 10px 20px; border-radius: 8px; font-weight: bold; text-decoration: none;">
-                    ✉️ Send Feedback
-                </a>
+                Feedback &amp; ideas: <a href="mailto:shoutwordsmail@gmail.com?subject=ShoutWords!%20Feedback" style="color: #00f5d4;">shoutwordsmail@gmail.com</a>
             </p>
         </div>
     </div>
 
-
-  <!-- DAILY RESULTS MODAL POPUP -->
-<div id="results-modal" class="modal-overlay" style="display: none;">
-    <div class="modal-card" style="position: relative;">
-        <!-- CLOSE BUTTON -->
-        <button id="close-modal-btn" style="position: absolute; top: 12px; right: 16px; background: transparent; border: none; color: #94a3b8; font-size: 1.6rem; cursor: pointer; line-height: 1;">&times;</button>
-        
-        <h2 class="modal-title">Daily Shout Complete! 🎉</h2>
-        
-        <div class="stats-row">
-            <div class="stat-box">
-                <span class="stat-value" id="res-score">0/10</span>
-                <span class="stat-label">Score</span>
+    <!-- DAILY RESULTS MODAL POPUP -->
+    <div id="results-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card" style="position: relative;">
+            <button id="close-modal-btn" style="position: absolute; top: 12px; right: 16px; background: transparent; border: none; color: #94a3b8; font-size: 1.6rem; cursor: pointer; line-height: 1;">&times;</button>
+            <h2 class="modal-title">Daily Shout Complete! 🎉</h2>
+            <div class="stats-row">
+                <div class="stat-box"><span class="stat-value" id="res-score">0/10</span><span class="stat-label">Score</span></div>
+                <div class="stat-box"><span class="stat-value" id="res-time">0s</span><span class="stat-label">Time</span></div>
+                <div class="stat-box"><span class="stat-value" id="res-streak">🔥 0</span><span class="stat-label">Streak</span></div>
             </div>
-            <div class="stat-box">
-                <span class="stat-value" id="res-time">0s</span>
-                <span class="stat-label">Time</span>
-            </div>
-            <div class="stat-box">
-                <span class="stat-value" id="res-streak">🔥 0</span>
-                <span class="stat-label">Streak</span>
-            </div>
+            <div id="emoji-grid-display" class="emoji-grid"></div>
+            <p class="next-blurt-msg">Come back tomorrow for the next Daily Shout!</p>
+            <button id="share-results-btn" class="share-btn" style="margin-bottom: 10px;">📋 Share Results</button>
+            <button id="challenge-friend-btn" class="share-btn" style="background: #7b2cbf; color: #ffffff;">⚔️ Challenge a Friend</button>
         </div>
-
-        <div id="emoji-grid-display" class="emoji-grid">
-            <!-- Renders 🟩🟩🟩... dynamically -->
-        </div>
-
-        <p class="next-blurt-msg">Come back tomorrow for the next Daily Shout!</p>
-
-        <button id="share-results-btn" class="share-btn" style="margin-bottom: 10px;">
-            📋 Share Results
-        </button>
-        
-        <!-- CHALLENGE FRIEND BUTTON -->
-        <button id="challenge-friend-btn" class="share-btn" style="background: #7b2cbf; color: #ffffff;">
-            ⚔️ Challenge a Friend
-        </button>
     </div>
-</div>
-
 
     <!-- PWA INSTALL BANNER -->
     <div id="pwaInstallBanner" class="pwa-banner hidden">
         <div class="pwa-banner-content">
-            <div class="pwa-icon-wrapper">
-                <img src="icon-192.png" alt="ShoutWords! Icon" class="pwa-app-icon">
-            </div>
+            <div class="pwa-icon-wrapper"><img src="icon-192.png" alt="ShoutWords! Icon" class="pwa-app-icon"></div>
             <div class="pwa-text">
                 <span class="pwa-title">Install ShoutWords!</span>
                 <span class="pwa-subtext">Add to Home Screen for fast offline play!</span>
@@ -1712,19 +1144,20 @@ footer {
             <button id="pwaDismissBtn" class="pwa-btn-close" aria-label="Dismiss">&times;</button>
         </div>
     </div>
-<div id="answersModal" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, 0.75); align-items: center; justify-content: center; padding: 16px;">
-    <div style="background: #18181b; color: #ffffff; border: 1px solid #3f3f46; border-radius: 14px; max-width: 420px; width: 100%; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <h3 id="answersModalTitle" style="margin: 0; font-size: 1.15rem;">Top Answers</h3>
-            <button id="closeAnswersModalBtn" type="button" style="background: transparent; border: none; color: #a1a1aa; font-size: 1.4rem; cursor: pointer; line-height: 1;">&times;</button>
+
+    <div id="answersModal" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, 0.75); align-items: center; justify-content: center; padding: 16px;">
+        <div style="background: #18181b; color: #ffffff; border: 1px solid #3f3f46; border-radius: 14px; max-width: 420px; width: 100%; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h3 id="answersModalTitle" style="margin: 0; font-size: 1.15rem;">Top Answers</h3>
+                <button id="closeAnswersModalBtn" type="button" style="background: transparent; border: none; color: #a1a1aa; font-size: 1.4rem; cursor: pointer; line-height: 1;">&times;</button>
+            </div>
+            <p id="answersModalPrompt" style="margin: 0 0 14px 0; color: #d4d4d8; font-size: 0.95rem;"></p>
+            <ol id="answersModalList" style="margin: 0 0 18px 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px;"></ol>
+            <button id="doneAnswersModalBtn" type="button" style="width: 100%; padding: 10px 14px; border-radius: 8px; border: none; background: #22c55e; color: #09090b; font-weight: 700; cursor: pointer;">Done</button>
         </div>
-        <p id="answersModalPrompt" style="margin: 0 0 14px 0; color: #d4d4d8; font-size: 0.95rem;"></p>
-        <ol id="answersModalList" style="margin: 0 0 18px 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px;"></ol>
-        <button id="doneAnswersModalBtn" type="button" style="width: 100%; padding: 10px 14px; border-radius: 8px; border: none; background: #22c55e; color: #09090b; font-weight: 700; cursor: pointer;">Done</button>
     </div>
-</div>
 
     <!-- MAIN SCRIPT TAG -->
-    <script src="script.js?v=10.72"></script>
+    <script src="script.js?v=10.73"></script>
 </body>
 </html>
