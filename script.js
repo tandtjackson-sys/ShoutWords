@@ -599,16 +599,26 @@ let comboDeck = [];
 
 function getComboStorageKey(lang = currentLang) {
     const deckKey = window.selectedCategoryDeck || 'all';
-    return `wb_combo_deck_${lang}_${deckKey}`;
+    return `wb_combo_deck_${lang}_${deckKey}_v2`;
 }
 
 function buildShuffledComboDeck(lang = currentLang) {
     const data = GAME_DATA[lang] || GAME_DATA.en;
     const topics = getActiveTopics(lang);
     const deck = [];
+    const answersRoot = (typeof answersData !== 'undefined' && answersData)
+        || window.answersData
+        || null;
+    const byLetter = answersRoot?.[lang] || null;
 
     for (const letter of data.lettersMaster) {
         for (const topic of topics) {
+            if (byLetter) {
+                const list = byLetter[letter]?.[topic];
+                if (Array.isArray(list) && list.length === 0) {
+                    continue;
+                }
+            }
             deck.push({ letter, topic });
         }
     }
