@@ -168,81 +168,42 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 12px;
-            margin: 10px auto;
-            padding: 6px;
-            background: rgba(13, 16, 38, 0.75);
-            border: 1px solid rgba(0, 240, 255, 0.2);
-            border-radius: 50px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(0, 240, 255, 0.05);
-            backdrop-filter: blur(8px);
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            border: none;
             width: fit-content;
         }
 
         .mode-btn {
-            background: transparent;
-            border: 1px solid transparent;
-            color: #8a99ad;
-            font-family: 'Orbitron', 'Rajdhani', 'Segoe UI', sans-serif;
-            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #cbd5e1;
+            font-size: 0.88rem;
             font-weight: 700;
-            letter-spacing: 1px;
-            padding: 10px 24px;
-            border-radius: 30px;
+            padding: 8px 16px;
+            border-radius: 20px;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transition: all 0.25s ease;
             outline: none;
-            text-transform: uppercase;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .mode-btn:hover:not(.active) {
-            color: #e2e8f0;
-            border-color: rgba(0, 240, 255, 0.3);
-            background: rgba(0, 240, 255, 0.05);
-            box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
         }
 
         .mode-btn.active {
             color: #ffffff;
             background: linear-gradient(135deg, rgba(0, 240, 255, 0.25) 0%, rgba(112, 0, 255, 0.35) 100%);
             border-color: #00f0ff;
-            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4), inset 0 0 8px rgba(0, 240, 255, 0.2);
-            text-shadow: 0 0 8px rgba(0, 240, 255, 0.8);
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
         }
 
         .mode-btn.active#dailyModeBtn {
             background: linear-gradient(135deg, rgba(124, 58, 237, 0.35) 0%, rgba(91, 33, 182, 0.45) 100%);
             border-color: #a78bfa;
-            box-shadow: 0 0 15px rgba(167, 139, 250, 0.35), inset 0 0 8px rgba(167, 139, 250, 0.2);
-            text-shadow: 0 0 8px rgba(167, 139, 250, 0.7);
-        }
-
-        .mode-btn:active {
-            transform: scale(0.96);
+            box-shadow: 0 0 14px rgba(167, 139, 250, 0.35);
         }
 
         .game-container {
             padding-bottom: 120px;
-        }
-
-        .game-field-stack > * + *,
-        .game-field-reset {
-            margin-top: 10px !important;
-        }
-
-        @media (max-width: 480px) {
-            .mode-toggle-container {
-                width: 90%;
-                gap: 6px;
-            }
-            .mode-btn {
-                flex: 1;
-                padding: 8px 12px;
-                font-size: 0.82rem;
-                text-align: center;
-            }
         }
 
         /* ==========================================
@@ -344,15 +305,6 @@
             box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
         }
 
-        .share-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.6);
-        }
-
-        .share-btn:active {
-            transform: translateY(1px);
-        }
-
         @keyframes fadeIn {
             from { opacity: 0; transform: scale(0.95); }
             to { opacity: 1; transform: scale(1); }
@@ -369,8 +321,6 @@
             --accent-yellow: #f59e0b;
             --text-color: #f8fafc;
             --accent-glow: rgba(245, 158, 11, 0.75);
-            --btn-green: #2e7d32;
-            --btn-red: #c62828;
         }
 
         *, *::before, *::after {
@@ -414,7 +364,6 @@
             min-height: 50px;
             max-height: 70px;
             padding: 4px 10px;
-            box-sizing: border-box;
             background-color: rgba(15, 23, 42, 0.94);
             backdrop-filter: blur(8px);
             color: #94a3b8;
@@ -430,7 +379,6 @@
             top: calc(8px + env(safe-area-inset-top, 0px));
             left: 50%;
             transform: translateX(-50%);
-            margin: 0;
         }
 
         .ad-banner-bottom {
@@ -438,12 +386,11 @@
             bottom: calc(8px + env(safe-area-inset-bottom, 0px));
             left: 50%;
             transform: translateX(-50%);
-            margin: 0;
         }
 
         .page-layout {
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: flex-start;
             width: 100%;
             max-width: 1200px;
@@ -471,43 +418,39 @@
             text-align: center;
             color: #94a3b8;
             font-size: 0.85rem;
-            letter-spacing: 0.5px;
             line-height: 1.4;
             padding: 10px;
         }
 
         .game-container {
+            flex: 0 1 600px;
             width: 100%;
-            max-width: 650px;
+            max-width: 600px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
             margin: 0 auto;
-            padding: 6px 20px 20px 20px;
+            padding: 6px 16px 20px 16px;
         }
 
-        header {
-            width: 100%;
+        .top-utility-bar {
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
-            padding: 2px 0;
-        }
-
-        .logo-3d {
+            align-items: center;
+            gap: 8px;
+            margin: 4px auto;
             width: 100%;
-            max-width: 520px;
-            height: auto;
-            filter: drop-shadow(0px 12px 20px rgba(0, 0, 0, 0.85));
         }
 
         .rules-toggle-btn {
             background: rgba(255, 255, 255, 0.1);
             color: var(--accent-yellow);
             border: 1px solid var(--card-border);
-            padding: 8px 18px;
+            padding: 8px 16px;
             border-radius: 20px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -531,32 +474,28 @@
             color: #ffffff;
             line-height: 1.5;
             border: 1px solid var(--card-border);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.7);
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
             display: none;
             width: 100%;
-            animation: fadeIn 0.3s ease;
         }
 
-        /* UNIFIED ARCADE STAGE: NO interior color wash; glow & gradient strictly on border/rim */
+        /* UNIFIED ARCADE STAGE: NO interior color wash; timer-synced rim glow */
         .game-card.shout-stage {
             width: 100%;
             max-width: 560px;
-            padding: 16px 18px;
+            padding: 16px 18px 18px 18px;
             border-radius: 22px;
-            border: 2px solid rgba(255, 255, 255, 0.16);
-            background: rgba(10, 15, 28, 0.20);
+            border: 2px solid rgba(250, 204, 21, 0.55);
+            background: rgba(10, 15, 28, 0.18);
             backdrop-filter: blur(1px);
-            box-shadow:
-                0 15px 35px rgba(0, 0, 0, 0.65),
-                0 0 24px rgba(34, 197, 94, 0.22),
-                inset 0 1px 0 rgba(255, 255, 255, 0.14);
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 8px;
             position: relative;
             overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65), 0 0 28px rgba(234, 179, 8, 0.4);
+            animation: stageRainbowPulse 2.4s ease-in-out infinite;
         }
 
         .game-card.shout-stage::before {
@@ -573,7 +512,73 @@
             mask-composite: exclude;
             pointer-events: none;
             z-index: 2;
-            animation: rimBreath 5s ease-in-out infinite;
+        }
+
+        /* Idle / Announcer: pulsing green/yellow/red multi-colored rim */
+        .game-card.shout-stage[data-timer-state="idle"] {
+            border-color: rgba(250, 204, 21, 0.55);
+            animation: stageRainbowPulse 2.4s ease-in-out infinite;
+        }
+        .game-card.shout-stage[data-timer-state="idle"]::before {
+            background: linear-gradient(135deg, #22c55e 0%, #eab308 52%, #ef4444 100%);
+        }
+
+        /* Active round: green rim */
+        .game-card.shout-stage[data-timer-state="active"] {
+            border-color: rgba(34, 197, 94, 0.8);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.68), 0 0 30px rgba(34, 197, 94, 0.48);
+            animation: stageActivePulse 2.2s ease-in-out infinite;
+        }
+        .game-card.shout-stage[data-timer-state="active"]::before {
+            background: linear-gradient(135deg, #10b981 0%, #22c55e 55%, #4ade80 100%);
+        }
+
+        /* Warning (<= 5s): gold/amber rim (never red until 0) */
+        .game-card.shout-stage[data-timer-state="warn"] {
+            border-color: rgba(250, 204, 21, 0.88);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.72), 0 0 34px rgba(250, 204, 21, 0.55);
+            animation: stageWarnPulse 1.3s ease-in-out infinite;
+        }
+        .game-card.shout-stage[data-timer-state="warn"]::before {
+            background: linear-gradient(135deg, #eab308 0%, #fbbf24 100%);
+        }
+
+        /* Time's up (0): red rim */
+        .game-card.shout-stage[data-timer-state="urgent"] {
+            border-color: rgba(239, 68, 68, 0.95);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.78), 0 0 42px rgba(239, 68, 68, 0.72);
+            animation: stageUrgentPulse 0.9s ease-in-out infinite;
+        }
+        .game-card.shout-stage[data-timer-state="urgent"]::before {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        @keyframes stageRainbowPulse {
+            0%, 100% {
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65), 0 0 20px rgba(34, 197, 94, 0.35);
+            }
+            50% {
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65), 0 0 40px rgba(234, 179, 8, 0.55), 0 0 26px rgba(239, 68, 68, 0.3);
+            }
+        }
+        @keyframes stageActivePulse {
+            0%, 100% { box-shadow: 0 15px 35px rgba(0, 0, 0, 0.68), 0 0 20px rgba(34, 197, 94, 0.32); }
+            50% { box-shadow: 0 15px 35px rgba(0, 0, 0, 0.68), 0 0 38px rgba(34, 197, 94, 0.62); }
+        }
+        @keyframes stageWarnPulse {
+            0%, 100% { box-shadow: 0 15px 35px rgba(0, 0, 0, 0.72), 0 0 24px rgba(250, 204, 21, 0.38); }
+            50% { box-shadow: 0 15px 35px rgba(0, 0, 0, 0.72), 0 0 42px rgba(250, 204, 21, 0.72); }
+        }
+        @keyframes stageUrgentPulse {
+            0%, 100% { box-shadow: 0 15px 35px rgba(0, 0, 0, 0.78), 0 0 26px rgba(239, 68, 68, 0.48); }
+            50% { box-shadow: 0 15px 35px rgba(0, 0, 0, 0.78), 0 0 48px rgba(239, 68, 68, 0.88); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .game-card.shout-stage,
+            .game-card.shout-stage[data-timer-state] {
+                animation: none;
+            }
         }
 
         #stageStarfield {
@@ -592,44 +597,21 @@
             z-index: 1;
         }
 
-        .game-card.shout-stage[data-timer-state="warn"] {
-            box-shadow:
-                0 15px 35px rgba(0, 0, 0, 0.72),
-                0 0 32px rgba(250, 204, 21, 0.42),
-                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        /* Logo blended seamlessly inside the playing field (no box border) */
+        .stage-logo-wrap {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 2px 6px 4px 6px;
         }
 
-        .game-card.shout-stage[data-timer-state="warn"]::before {
-            background: linear-gradient(135deg, #84cc16 0%, #facc15 55%, #f97316 100%);
-        }
-
-        .game-card.shout-stage[data-timer-state="urgent"] {
-            box-shadow:
-                0 15px 35px rgba(0, 0, 0, 0.78),
-                0 0 40px rgba(239, 68, 68, 0.62),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        }
-
-        .game-card.shout-stage[data-timer-state="urgent"]::before {
-            background: linear-gradient(135deg, #f97316 0%, #ef4444 60%, #dc2626 100%);
-            animation: rimUrgentBreath 0.9s ease-in-out infinite;
-        }
-
-        @keyframes rimBreath {
-            0%, 100% { opacity: 0.75; }
-            50% { opacity: 1; }
-        }
-
-        @keyframes rimUrgentBreath {
-            0%, 100% { opacity: 0.8; }
-            50% { opacity: 1; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .game-card.shout-stage::before,
-            .game-card.shout-stage[data-timer-state="urgent"]::before {
-                animation: none;
-            }
+        .logo-3d {
+            width: 100%;
+            max-width: 460px;
+            height: auto;
+            border-radius: 14px;
+            mix-blend-mode: screen;
+            filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.85));
         }
 
         .prompt-box {
@@ -650,7 +632,6 @@
             color: var(--accent-yellow);
             line-height: 1;
             text-shadow: 0 0 35px var(--accent-glow), 0 4px 12px rgba(0, 0, 0, 0.95);
-            transition: transform 0.2s ease;
         }
 
         .timer {
@@ -662,8 +643,6 @@
             align-items: center;
             justify-content: center;
             text-shadow: 0 0 30px rgba(239, 68, 68, 0.85), 0 4px 12px rgba(0, 0, 0, 0.95);
-            white-space: nowrap;
-            max-width: 100%;
         }
 
         .play-btn {
@@ -676,14 +655,10 @@
             border-radius: 14px;
             cursor: pointer;
             letter-spacing: 2px;
-            touch-action: manipulation;
-            backdrop-filter: blur(4px);
-            box-shadow:
-                inset 0 1px 1px rgba(255, 255, 255, 0.65),
-                0 6px 18px rgba(22, 163, 74, 0.35);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65), 0 6px 18px rgba(22, 163, 74, 0.35);
         }
 
-        /* Integrated Scoreboard inside .shout-stage: 3-column row with stacked Reset/Scores */
+        /* Integrated Scoreboard: 3-column row with stacked Reset / Scores */
         .shout-stage .scoreboard {
             width: 100%;
             display: flex;
@@ -711,7 +686,6 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            margin-top: 0;
         }
 
         #resetBtn {
@@ -729,10 +703,6 @@
             font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
-        }
-
-        #resetBtn span {
-            display: block;
         }
 
         .seo-info-card {
@@ -756,40 +726,6 @@
             padding-bottom: 6px;
         }
 
-        .seo-info-card h3 {
-            color: #ffffff;
-            font-size: 1.1rem;
-            margin-top: 8px;
-        }
-
-        .seo-info-card p, .seo-info-card li {
-            font-size: 0.9rem;
-            line-height: 1.5;
-            color: #cbd5e1;
-        }
-
-        .seo-info-card ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .seo-info-card li {
-            margin-bottom: 6px;
-        }
-
-        .faq-item {
-            background: rgba(255, 255, 255, 0.04);
-            padding: 10px 14px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .faq-item strong {
-            color: var(--accent-yellow);
-            display: block;
-            margin-bottom: 4px;
-        }
-
         @media screen and (min-width: 768px) {
             .side-column {
                 display: block;
@@ -808,46 +744,11 @@
             .shout-stage .team-box { padding: 8px 6px; }
         }
 
-        .top-utility-bar,
-        .mode-toggle-container,
-        #roomModeWrapper {
-            display: flex !important;
-            flex-wrap: wrap !important;
-            justify-content: center !important;
-            align-items: center !important;
-            gap: 8px !important;
-            margin: 6px auto !important;
-        }
-
-        .mode-toggle-container {
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            border-radius: 0 !important;
-            padding: 0 !important;
-        }
-
-        .page-layout {
-            justify-content: space-between !important;
-            max-width: 1200px !important;
-            margin-left: auto !important;
-            margin-right: auto !important;
-        }
-
-        .game-container {
-            flex: 0 1 600px !important;
-            margin-left: auto !important;
-            margin-right: auto !important;
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: center !important;
-        }
-
         footer {
-            width: 100% !important;
-            max-width: 600px !important;
-            margin: 24px auto 0 auto !important;
-            text-align: center !important;
+            width: 100%;
+            max-width: 600px;
+            margin: 24px auto 0 auto;
+            text-align: center;
         }
     </style>
 
@@ -910,63 +811,53 @@
                 <button class="rules-toggle-btn" id="fullscreenToggleBtn" onclick="toggleFullScreen()">
                     <span id="fullscreenText">🖵 Fullscreen</span>
                 </button>
+                <div class="mode-toggle-container">
+                    <button id="randomModeBtn" class="mode-btn active">✨ Classic</button>
+                    <button id="dailyModeBtn" class="mode-btn">📅 Daily Shouts</button>
+                </div>
+                <div id="roomModeWrapper">
+                    <button type="button" id="toggleRoomBarBtn" class="rules-toggle-btn" onclick="toggleRoomPanel()">
+                        📡 Party / Stream Room Code
+                    </button>
+                </div>
+            </div>
+
+            <!-- COLLAPSIBLE PARTY ROOM PANEL -->
+            <div id="roomPanel" style="display: none; margin: 4px auto; padding: 8px; background: rgba(15, 23, 42, 0.92); border: 1px solid #334155; border-radius: 12px; width: 100%; max-width: 560px; text-align: center;">
+                <div style="display: flex; flex-wrap: nowrap; gap: 6px; justify-content: center; align-items: center;">
+                    <input type="text" id="roomCodeInput" maxlength="6" size="8" placeholder="CODE" oninput="handleRoomInput(this.value)" style="width: 9.2ch; padding: 6px 4px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #fff; font-weight: bold; text-align: center; text-transform: uppercase;">
+                    <button type="button" id="newRoomBtn" onclick="createNewRoom()" style="padding: 6px 9px; border-radius: 8px; border: 1px solid rgba(125, 211, 252, 0.55); background: rgba(14, 116, 144, 0.35); color: #e0f2fe; font-weight: bold; cursor: pointer; font-size: 0.78rem;">💎 New</button>
+                    <button type="button" id="shareRoomBtn" onclick="copyRoomLink()" style="padding: 6px 9px; border-radius: 8px; border: 1px solid #475569; background: #334155; color: #fff; font-weight: bold; cursor: pointer; font-size: 0.78rem;">🔗 Share</button>
+                </div>
+                <div id="roomStatusText" style="margin-top: 6px; font-size: 0.75rem; color: #94a3b8; text-align: center;">
+                    Enter the same code on all phones to sync!
+                </div>
             </div>
 
             <!-- CATEGORIES DRAWER -->
-            <section class="rules-card" id="categoryPanel" style="display: none; padding: 14px; margin: 10px auto; max-width: 600px; background: rgba(15, 23, 42, 0.94); color: #f8fafc; border-radius: 12px; border: 1px solid #334155; box-shadow: 0 4px 12px rgba(0,0,0,0.4); text-align: center;">
+            <section class="rules-card" id="categoryPanel" style="display: none; padding: 14px; margin: 6px auto; max-width: 600px; background: rgba(15, 23, 42, 0.94); color: #f8fafc; border-radius: 12px; border: 1px solid #334155; text-align: center;">
                 <div id="categoryPanelTitle" style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 10px; font-weight: 600;">
                     Choose a Category Deck (Classic Mode):
                 </div>
                 <div id="categoryDeckButtons" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;">
-                    <button type="button" class="rules-toggle-btn category-deck-btn active" data-deck="all" onclick="selectCategoryDeck('all')" style="border-color: #00f0ff; color: #ffffff;">
-                        ✨ All Categories
-                    </button>
-                    <button type="button" class="rules-toggle-btn category-deck-btn" data-deck="kids" onclick="selectCategoryDeck('kids')">
-                        🧸 Kids &amp; Family
-                    </button>
-                    <button type="button" class="rules-toggle-btn category-deck-btn" data-deck="christian" onclick="selectCategoryDeck('christian')">
-                        ✝️ Christian / Bible
-                    </button>
-                    <button type="button" class="rules-toggle-btn category-deck-btn" data-deck="school" onclick="selectCategoryDeck('school')">
-                        🎓 School &amp; Trivia
-                    </button>
+                    <button type="button" class="rules-toggle-btn category-deck-btn active" data-deck="all" onclick="selectCategoryDeck('all')" style="border-color: #00f0ff; color: #ffffff;">✨ All Categories</button>
+                    <button type="button" class="rules-toggle-btn category-deck-btn" data-deck="kids" onclick="selectCategoryDeck('kids')">🧸 Kids &amp; Family</button>
+                    <button type="button" class="rules-toggle-btn category-deck-btn" data-deck="christian" onclick="selectCategoryDeck('christian')">✝️ Christian / Bible</button>
+                    <button type="button" class="rules-toggle-btn category-deck-btn" data-deck="school" onclick="selectCategoryDeck('school')">🎓 School &amp; Trivia</button>
                 </div>
             </section>
 
             <!-- RULES CARD -->
-            <section class="rules-card" id="rulesCard" style="display: none; padding: 15px; margin: 10px auto; max-width: 600px; background: #1e293b; color: #f8fafc; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);"></section>
+            <section class="rules-card" id="rulesCard" style="display: none; padding: 15px; margin: 6px auto; max-width: 600px; background: #1e293b; color: #f8fafc; border-radius: 8px;"></section>
 
-            <!-- HEADER & LOGO -->
-            <header>
-                <img src="assets/shoutwords-logo.jpg"
-                     alt="ShoutWords! - Fast-Paced Online Party Game"
-                     class="logo-3d"
-                     style="border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), 0 0 28px rgba(250, 204, 21, 0.22);" />
-            </header>
-
-            <!-- UNIFIED ARCADE STAGE -->
+            <!-- UNIFIED ARCADE STAGE (Logo inside playing field) -->
             <main class="game-card shout-stage" data-timer-state="idle">
                 <canvas id="stageStarfield" aria-hidden="true"></canvas>
-                <div class="mode-toggle-container">
-                    <button id="randomModeBtn" class="mode-btn rules-toggle-btn active">✨ Classic</button>
-                    <button id="dailyModeBtn" class="mode-btn rules-toggle-btn">📅 Daily Shouts</button>
-                </div>
 
-                <!-- PARTY / STREAM ROOM CODE BAR -->
-                <div id="roomModeWrapper" style="width: 100%; max-width: 100%; box-sizing: border-box; text-align: center;">
-                    <button type="button" id="toggleRoomBarBtn" class="rules-toggle-btn" onclick="toggleRoomPanel()">
-                        📡 Party / Stream Room Code
-                    </button>
-                    <div id="roomPanel" style="display: none; margin-top: 6px; padding: 6px; background: rgba(15, 23, 42, 0.92); border: 1px solid #334155; border-radius: 12px; width: 100%;">
-                        <div style="display: flex; flex-wrap: nowrap; gap: 4px; justify-content: center; align-items: center;">
-                            <input type="text" id="roomCodeInput" maxlength="6" size="8" placeholder="CODE" oninput="handleRoomInput(this.value)" style="width: 9.2ch; padding: 6px 4px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #fff; font-weight: bold; text-align: center; text-transform: uppercase;">
-                            <button type="button" id="newRoomBtn" onclick="createNewRoom()" style="padding: 6px 7px; border-radius: 8px; border: 1px solid rgba(125, 211, 252, 0.55); background: rgba(14, 116, 144, 0.35); color: #e0f2fe; font-weight: bold; cursor: pointer; font-size: 0.76rem;">💎 New</button>
-                            <button type="button" id="shareRoomBtn" onclick="copyRoomLink()" style="padding: 6px 7px; border-radius: 8px; border: 1px solid #475569; background: #334155; color: #fff; font-weight: bold; cursor: pointer; font-size: 0.76rem;">🔗 Share</button>
-                        </div>
-                        <div id="roomStatusText" style="margin-top: 6px; font-size: 0.75rem; color: #94a3b8; text-align: center;">
-                            Enter the same code on all phones to sync!
-                        </div>
-                    </div>
+                <div class="stage-logo-wrap">
+                    <img src="assets/shoutwords-logo.jpg"
+                         alt="ShoutWords! - Fast-Paced Online Party Game"
+                         class="logo-3d" />
                 </div>
 
                 <button type="button" id="yesterdayBlurtsBtn" class="rules-toggle-btn" style="display: none;">
@@ -1124,7 +1015,7 @@
             </script>
 
             <!-- FOOTER -->
-            <footer style="text-align: center; margin-top: 30px; padding: 20px; font-size: 0.9em; color: #8a99ad; position: relative; z-index: 10; width: 100%;">
+            <footer style="text-align: center; margin-top: 24px; padding: 16px; font-size: 0.9em; color: #8a99ad; position: relative; z-index: 10; width: 100%;">
                 <p id="footer-copyright">&copy; 2026 ShoutWords! All rights reserved.</p>
                 <p>
                     <a href="/blog/" id="footer-guides-link" style="color: #4dabf7; margin: 0 10px; text-decoration: none;">Guides</a> |
@@ -1136,7 +1027,7 @@
             </footer>
 
             <!-- SEO & INFO SECTION -->
-            <section class="seo-info-card" id="about-section-1" style="width: 100%; max-width: 760px; margin: 20px auto; padding: 20px; box-sizing: border-box; text-align: left;">
+            <section class="seo-info-card" id="about-section-1" style="width: 100%; max-width: 760px; margin: 16px auto; padding: 20px; text-align: left;">
                 <h2>About ShoutWords!</h2>
                 <p><strong>ShoutWords!</strong> is a fast-paced, free online party word game designed to test your quick-thinking skills, vocabulary, and reaction speed.</p>
                 <h3>How It Works</h3>
@@ -1208,20 +1099,39 @@
     </div>
 
     <!-- MAIN SCRIPT TAG -->
-    <script src="script.js?v=10.76"></script>
+    <script src="script.js?v=10.77"></script>
     <script>
 (function () {
     const stage = document.querySelector('.shout-stage');
     const timerEl = document.getElementById('timerDisplay');
+    const promptEl = document.getElementById('promptDisplay');
+    let roundRunning = false;
+
     if (stage && timerEl) {
         function syncStageGlow() {
-            const val = parseInt(timerEl.textContent, 10);
-            if (isNaN(val) || val > 7) {
+            const raw = (timerEl.textContent || '').trim();
+            const val = parseInt(raw, 10);
+            const promptText = (promptEl && promptEl.textContent) ? promptEl.textContent.toLowerCase() : '';
+            const isIdle = isNaN(val) || promptText.includes('press play') || raw === '-';
+
+            if (isIdle) {
+                roundRunning = false;
                 stage.dataset.timerState = 'idle';
-            } else if (val > 3) {
+                return;
+            }
+
+            if (val === 15 && !roundRunning) {
+                stage.dataset.timerState = 'idle';
+                return;
+            }
+
+            roundRunning = true;
+            if (val <= 0) {
+                stage.dataset.timerState = 'urgent';
+            } else if (val <= 5) {
                 stage.dataset.timerState = 'warn';
             } else {
-                stage.dataset.timerState = 'urgent';
+                stage.dataset.timerState = 'active';
             }
         }
 
@@ -1231,6 +1141,13 @@
             characterData: true,
             subtree: true
         });
+        if (promptEl) {
+            new MutationObserver(syncStageGlow).observe(promptEl, {
+                childList: true,
+                characterData: true,
+                subtree: true
+            });
+        }
     }
 
     const stageCanvas = document.getElementById('stageStarfield');
@@ -1239,15 +1156,15 @@
     if (!ctx) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const flowAngle = -0.35;
-    const cosA = Math.cos(flowAngle);
-    const sinA = Math.sin(flowAngle);
+    // Flow from bottom-left to upper-right
+    const vx = 0.0012;
+    const vy = -0.00095;
 
-    const stars = Array.from({ length: 36 }, () => ({
+    const stars = Array.from({ length: 38 }, () => ({
         x: Math.random(),
         y: Math.random(),
-        speed: 0.0008 + Math.random() * 0.0018,
-        size: 0.6 + Math.random() * 1.3,
+        speedScale: 0.55 + Math.random() * 1.15,
+        size: 0.65 + Math.random() * 1.35,
         alpha: 0.25 + Math.random() * 0.6
     }));
 
@@ -1264,12 +1181,10 @@
         ctx.clearRect(0, 0, rect.width, rect.height);
         for (const s of stars) {
             if (!prefersReduced) {
-                s.x += cosA * s.speed;
-                s.y += sinA * s.speed;
-                if (s.x < -0.05) s.x = 1.05;
-                if (s.x > 1.05) s.x = -0.05;
-                if (s.y < -0.05) s.y = 1.05;
-                if (s.y > 1.05) s.y = -0.05;
+                s.x += vx * s.speedScale;
+                s.y += vy * s.speedScale;
+                if (s.x > 1.06) s.x = -0.06;
+                if (s.y < -0.06) s.y = 1.06;
             }
             const px = s.x * rect.width;
             const py = s.y * rect.height;
@@ -1277,7 +1192,7 @@
             ctx.lineWidth = s.size;
             ctx.beginPath();
             ctx.moveTo(px, py);
-            ctx.lineTo(px - cosA * 6, py - sinA * 6);
+            ctx.lineTo(px - vx * 4200 * s.speedScale, py - vy * 4200 * s.speedScale);
             ctx.stroke();
         }
         if (!prefersReduced) requestAnimationFrame(drawStageStars);
