@@ -169,7 +169,7 @@
             justify-content: center;
             align-items: center;
             gap: 12px;
-            margin: 20px auto;
+            margin: 10px auto;
             padding: 6px;
             background: rgba(13, 16, 38, 0.75);
             border: 1px solid rgba(0, 240, 255, 0.2);
@@ -224,7 +224,7 @@
         }
 
         .game-container {
-            padding-bottom: 116px;
+            padding-bottom: 120px;
         }
 
         .game-field-stack > * + *,
@@ -364,7 +364,7 @@
         :root {
             --primary-green: #10b981;
             --primary-green-hover: #059669;
-            --card-bg: rgba(10, 15, 28, 0.45);
+            --card-bg: rgba(10, 15, 28, 0.35);
             --card-border: rgba(255, 255, 255, 0.35);
             --accent-yellow: #f59e0b;
             --text-color: #f8fafc;
@@ -391,7 +391,7 @@
             overflow-x: hidden;
             position: relative;
             padding-top: 72px;
-            padding-bottom: 96px;
+            padding-bottom: 104px;
         }
 
         #starfield {
@@ -482,16 +482,16 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 20px;
+            gap: 16px;
             margin: 0 auto;
-            padding: 10px 20px 20px 20px;
+            padding: 6px 20px 20px 20px;
         }
 
         header {
             width: 100%;
             display: flex;
             justify-content: center;
-            padding: 5px 0;
+            padding: 2px 0;
         }
 
         .logo-3d {
@@ -538,31 +538,42 @@
             animation: fadeIn 0.3s ease;
         }
 
-        /* UNIFIED ARCADE STAGE (starfield-visible glass + breathing green/yellow/red border) */
+        /* UNIFIED ARCADE STAGE: NO interior color wash; glow & gradient strictly on border/rim */
         .game-card.shout-stage {
             width: 100%;
             max-width: 560px;
-            padding: 22px 20px;
+            padding: 16px 18px;
             border-radius: 22px;
-            border: 2px solid transparent;
-            background-image:
-                linear-gradient(rgba(10, 15, 28, 0.34), rgba(10, 15, 28, 0.34)),
-                linear-gradient(135deg, #22c55e 0%, #eab308 52%, #ef4444 100%);
-            background-origin: border-box;
-            background-clip: padding-box, border-box;
-            backdrop-filter: blur(2px);
+            border: 2px solid rgba(255, 255, 255, 0.16);
+            background: rgba(10, 15, 28, 0.20);
+            backdrop-filter: blur(1px);
             box-shadow:
                 0 15px 35px rgba(0, 0, 0, 0.65),
-                0 0 26px rgba(34, 197, 94, 0.22),
-                0 0 38px rgba(234, 179, 8, 0.16),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+                0 0 24px rgba(34, 197, 94, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
             position: relative;
             overflow: hidden;
-            animation: stageBreathingGlow 5s ease-in-out infinite;
+        }
+
+        .game-card.shout-stage::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            padding: 2px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, #22c55e 0%, #eab308 52%, #ef4444 100%);
+            -webkit-mask:
+                linear-gradient(#000 0 0) content-box,
+                linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 2;
+            animation: rimBreath 5s ease-in-out infinite;
         }
 
         #stageStarfield {
@@ -572,6 +583,7 @@
             height: 100%;
             z-index: 0;
             pointer-events: none;
+            background: transparent;
             border-radius: 20px;
         }
 
@@ -581,55 +593,49 @@
         }
 
         .game-card.shout-stage[data-timer-state="warn"] {
-            background-image:
-                linear-gradient(rgba(10, 15, 28, 0.36), rgba(10, 15, 28, 0.36)),
-                linear-gradient(135deg, #84cc16 0%, #facc15 55%, #f97316 100%);
             box-shadow:
                 0 15px 35px rgba(0, 0, 0, 0.72),
-                0 0 34px rgba(250, 204, 21, 0.45),
-                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+                0 0 32px rgba(250, 204, 21, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        .game-card.shout-stage[data-timer-state="warn"]::before {
+            background: linear-gradient(135deg, #84cc16 0%, #facc15 55%, #f97316 100%);
         }
 
         .game-card.shout-stage[data-timer-state="urgent"] {
-            background-image:
-                linear-gradient(rgba(10, 15, 28, 0.38), rgba(10, 15, 28, 0.38)),
-                linear-gradient(135deg, #f97316 0%, #ef4444 60%, #dc2626 100%);
             box-shadow:
                 0 15px 35px rgba(0, 0, 0, 0.78),
-                0 0 42px rgba(239, 68, 68, 0.65),
-                inset 0 1px 0 rgba(255, 255, 255, 0.25);
-            animation: stageUrgentBreath 0.9s ease-in-out infinite;
+                0 0 40px rgba(239, 68, 68, 0.62),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
 
-        @keyframes stageBreathingGlow {
-            0%, 100% {
-                filter: brightness(0.95);
-            }
-            50% {
-                filter: brightness(1.16);
-            }
+        .game-card.shout-stage[data-timer-state="urgent"]::before {
+            background: linear-gradient(135deg, #f97316 0%, #ef4444 60%, #dc2626 100%);
+            animation: rimUrgentBreath 0.9s ease-in-out infinite;
         }
 
-        @keyframes stageUrgentBreath {
-            0%, 100% {
-                filter: brightness(0.98);
-            }
-            50% {
-                filter: brightness(1.22);
-            }
+        @keyframes rimBreath {
+            0%, 100% { opacity: 0.75; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes rimUrgentBreath {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .game-card.shout-stage,
-            .game-card.shout-stage[data-timer-state="urgent"] {
+            .game-card.shout-stage::before,
+            .game-card.shout-stage[data-timer-state="urgent"]::before {
                 animation: none;
             }
         }
 
         .prompt-box {
-            font-size: 1.45rem;
+            font-size: 1.4rem;
             font-weight: 800;
-            min-height: 52px;
+            min-height: 46px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -639,7 +645,7 @@
         }
 
         .letter-display {
-            font-size: 4.5rem;
+            font-size: 4.2rem;
             font-weight: 900;
             color: var(--accent-yellow);
             line-height: 1;
@@ -648,10 +654,10 @@
         }
 
         .timer {
-            font-size: 3.25rem;
+            font-size: 3rem;
             font-weight: 900;
             color: #ef4444;
-            min-height: 52px;
+            min-height: 46px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -663,9 +669,9 @@
         .play-btn {
             background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: #f0fdf4;
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             font-weight: 800;
-            padding: 12px 40px;
+            padding: 10px 38px;
             border: 1px solid rgba(187, 247, 208, 0.72);
             border-radius: 14px;
             cursor: pointer;
@@ -682,21 +688,21 @@
             width: 100%;
             display: flex;
             flex-wrap: nowrap;
-            align-items: stretch;
+            align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-top: 10px;
-            padding-top: 14px;
+            margin-top: 6px;
+            padding-top: 10px;
             border-top: 1px solid rgba(255, 255, 255, 0.14);
         }
 
         .shout-stage .team-box {
             flex: 1 1 0;
             min-width: 0;
-            background: rgba(15, 23, 42, 0.42);
+            background: rgba(15, 23, 42, 0.35);
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 12px;
-            padding: 10px 8px;
+            padding: 8px 8px;
             text-align: center;
         }
 
@@ -715,15 +721,18 @@
             justify-content: center;
             line-height: 1.15;
             padding: 10px 10px;
-            min-width: 64px;
-            height: 100%;
+            min-width: 66px;
             border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(30, 41, 59, 0.78);
             color: #f8fafc;
             font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
+        }
+
+        #resetBtn span {
+            display: block;
         }
 
         .seo-info-card {
@@ -806,8 +815,8 @@
             flex-wrap: wrap !important;
             justify-content: center !important;
             align-items: center !important;
-            gap: 10px !important;
-            margin: 10px auto !important;
+            gap: 8px !important;
+            margin: 6px auto !important;
         }
 
         .mode-toggle-container {
@@ -976,11 +985,11 @@
                 <!-- INTEGRATED SCOREBOARD -->
                 <section class="scoreboard">
                     <div class="team-box">
-                        <div id="team1Label" contenteditable="true" style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 4px;">Player / Team 1</div>
-                        <div id="team1Score" style="font-size: 2rem; font-weight: 900; color: #ffd700; margin: 4px 0;">0</div>
+                        <div id="team1Label" contenteditable="true" style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 2px;">Player / Team 1</div>
+                        <div id="team1Score" style="font-size: 1.85rem; font-weight: 900; color: #ffd700; margin: 2px 0;">0</div>
                         <div style="display: flex; justify-content: center; gap: 10px;">
-                            <button type="button" onclick="adjustScore('team1', -1)" style="flex: 1; max-width: 64px; height: 36px; border-radius: 8px; border: none; background: #dc2626; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">−</button>
-                            <button type="button" onclick="adjustScore('team1', 1)" style="flex: 1; max-width: 64px; height: 36px; border-radius: 8px; border: none; background: #10b981; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">+</button>
+                            <button type="button" onclick="adjustScore('team1', -1)" style="flex: 1; max-width: 68px; height: 34px; border-radius: 8px; border: none; background: #dc2626; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">−</button>
+                            <button type="button" onclick="adjustScore('team1', 1)" style="flex: 1; max-width: 68px; height: 34px; border-radius: 8px; border: none; background: #10b981; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">+</button>
                         </div>
                     </div>
 
@@ -992,11 +1001,11 @@
                     </div>
 
                     <div class="team-box">
-                        <div id="team2Label" contenteditable="true" style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 4px;">Player / Team 2</div>
-                        <div id="team2Score" style="font-size: 2rem; font-weight: 900; color: #ffd700; margin: 4px 0;">0</div>
+                        <div id="team2Label" contenteditable="true" style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 2px;">Player / Team 2</div>
+                        <div id="team2Score" style="font-size: 1.85rem; font-weight: 900; color: #ffd700; margin: 2px 0;">0</div>
                         <div style="display: flex; justify-content: center; gap: 10px;">
-                            <button type="button" onclick="adjustScore('team2', -1)" style="flex: 1; max-width: 64px; height: 36px; border-radius: 8px; border: none; background: #dc2626; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">−</button>
-                            <button type="button" onclick="adjustScore('team2', 1)" style="flex: 1; max-width: 64px; height: 36px; border-radius: 8px; border: none; background: #10b981; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">+</button>
+                            <button type="button" onclick="adjustScore('team2', -1)" style="flex: 1; max-width: 68px; height: 34px; border-radius: 8px; border: none; background: #dc2626; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">−</button>
+                            <button type="button" onclick="adjustScore('team2', 1)" style="flex: 1; max-width: 68px; height: 34px; border-radius: 8px; border: none; background: #10b981; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer;">+</button>
                         </div>
                     </div>
                 </section>
@@ -1230,12 +1239,16 @@
     if (!ctx) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const stars = Array.from({ length: 42 }, () => ({
+    const flowAngle = -0.35;
+    const cosA = Math.cos(flowAngle);
+    const sinA = Math.sin(flowAngle);
+
+    const stars = Array.from({ length: 36 }, () => ({
         x: Math.random(),
         y: Math.random(),
-        r: 0.7 + Math.random() * 1.5,
-        speed: 0.00055 + Math.random() * 0.0012,
-        alpha: 0.25 + Math.random() * 0.55
+        speed: 0.0008 + Math.random() * 0.0018,
+        size: 0.6 + Math.random() * 1.3,
+        alpha: 0.25 + Math.random() * 0.6
     }));
 
     function resizeStageCanvas() {
@@ -1251,16 +1264,21 @@
         ctx.clearRect(0, 0, rect.width, rect.height);
         for (const s of stars) {
             if (!prefersReduced) {
-                s.y += s.speed;
-                if (s.y > 1.05) {
-                    s.y = -0.05;
-                    s.x = Math.random();
-                }
+                s.x += cosA * s.speed;
+                s.y += sinA * s.speed;
+                if (s.x < -0.05) s.x = 1.05;
+                if (s.x > 1.05) s.x = -0.05;
+                if (s.y < -0.05) s.y = 1.05;
+                if (s.y > 1.05) s.y = -0.05;
             }
-            ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+            const px = s.x * rect.width;
+            const py = s.y * rect.height;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${s.alpha})`;
+            ctx.lineWidth = s.size;
             ctx.beginPath();
-            ctx.arc(s.x * rect.width, s.y * rect.height, s.r, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.moveTo(px, py);
+            ctx.lineTo(px - cosA * 6, py - sinA * 6);
+            ctx.stroke();
         }
         if (!prefersReduced) requestAnimationFrame(drawStageStars);
     }
